@@ -70,3 +70,21 @@ Kiểm tra thêm: thử xuất 71 A bị từ chối; phiếu/chi tiết không 
 Trong PR dùng bảng `Mã ca | Môi trường/dữ liệu | Kết quả thực tế | Đạt/chưa đạt`.
 Đính kèm ảnh Form và truy vấn kiểm tra dữ liệu khi cần chứng minh transaction.
 Ghi rõ ca chưa chạy và lý do; không dùng dữ liệu minh họa để kết luận MySQL hoạt động.
+
+## 5. Kết quả kiểm tra nền tảng ngày 20/12/2026
+
+Môi trường: macOS ARM64, .NET SDK 10.0.401, MySQL 8.4.13 trong môi trường kiểm
+thử riêng. Đây là kết quả của tầng dữ liệu, chưa kiểm thử GUI hoặc nghiệp vụ các DAO.
+
+- Build Release toàn solution: 0 lỗi, 0 cảnh báo.
+- 28/28 test đạt, 0 test bị bỏ qua: 8 test cấu hình/factory và 20 integration test.
+- Xác nhận năm bảng nghiệp vụ, áp dụng migration lặp không tạo trùng, mặc định
+  tồn/trạng thái, giá decimal, Unicode/emoji và ghi rõ trạng thái `false`.
+- Xác nhận FK từ chối mã sản phẩm sai, ngăn xóa cha có lịch sử, CHECK ngăn tồn/giá
+  âm và số lượng chi tiết không dương; rollback khôi phục tồn và bỏ phiếu/chi tiết.
+- Thử migration trên database tạo sẵn bằng latin1: kết quả chuyển thành utf8mb4,
+  dữ liệu tiếng Việt/emoji lưu đọc đúng.
+- Lỗi thiếu/sai định dạng connection string không đưa giá trị mật khẩu vào thông báo.
+
+Các ca `SP`, `NK`, `XK`, `TK`, `TH` dành cho chức năng vẫn chờ triển khai/tích hợp;
+không coi các test nền tảng này là nghiệm thu DAO/BUS/Form.

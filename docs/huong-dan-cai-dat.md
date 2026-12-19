@@ -10,7 +10,7 @@
 | GUI | `net10.0-windows`, Windows Forms |
 | BUS, DAL, Entity | `net10.0` |
 | Database dự kiến | MySQL 8.4, schema `QuanLyKhoHang`, mỗi người một database cục bộ |
-| ORM | EF Core Code First; TV1 chốt provider MySQL và phiên bản tương thích |
+| ORM | EF Core 10.0.12, MySql.EntityFrameworkCore 10.0.12, Code First/Migration |
 
 Lựa chọn .NET 10 cho khung dự án dựa trên SDK hiện có và hướng dẫn
 [tạo WinForms của Microsoft](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/get-started/create-app-visual-studio).
@@ -46,30 +46,100 @@ Các tầng Entity/BUS/DAL build được trên .NET 10. GUI có `EnableWindowsT
 Chạy GUI và dùng WinForms Designer vẫn cần Windows. Không xem build trên macOS
 là bằng chứng giao diện đã chạy đúng.
 
-## 4. Thiết lập MySQL và EF Core — công việc của TV1
+## 4. Cấu hình MySQL và áp dụng migration
 
-Khung hiện **chưa cài package EF Core/provider**, `AppDbContext` là lớp rỗng,
-không phải `DbContext`. Không chạy lệnh migration trước khi hoàn thành phần này.
+Nền tảng đã có năm Entity, mapping, `AppDbContext`, factory runtime/design-time,
+EF Core/provider MySQL `10.0.12` và migration `InitialCreate`. Công cụ `dotnet-ef`
+được pin cùng phiên bản trong `.config/dotnet-tools.json`.
 
-1. Cả nhóm hoàn thiện và duyệt năm Entity, khóa và navigation properties.
-2. TV1 chọn một provider MySQL có hỗ trợ EF Core 10 và MySQL 8.4; chốt phiên bản
-   cụ thể, thêm các package EF/provider/Design tương thích vào DAL và commit `.csproj`.
-3. Thay khung `AppDbContext` bằng lớp kế thừa `DbContext`, thêm DbSet và mapping
-   theo [thiết kế dữ liệu](kien-truc-va-database.md).
-4. Thống nhất cách khởi tạo context, vòng đời context và cách BUS gọi DAO;
-   dùng context riêng cho mỗi đơn vị công việc, không dùng một context tĩnh toàn ứng dụng.
-5. Bổ sung cách nạp connection string từ cấu hình cục bộ/biến môi trường,
-   kiểm tra lỗi thiếu cấu hình và ghi hướng dẫn cụ thể tại đây.
-6. Thêm design-time factory trong DAL và local tool manifest pin phiên bản `dotnet-ef`.
-7. Tạo migration đầu tiên sau khi Entity đã được ghép; thử trên database mới,
-   commit migration/model snapshot và cập nhật lệnh chạy chính xác.
+### Kết nối cục bộ
 
-`GUI/App.config` hiện là khung theo tài liệu gốc, **chưa có mã đọc connection
-string**. Không giả định chỉnh file này đã cấu hình được EF Core. Không đưa mật khẩu
-thật vào file được Git quản lý; các file `*.local.config` và `appsettings.Local.json`
-đã được bỏ qua trong `.gitignore` nếu nhóm chọn cách dùng file cục bộ.
+Cài/chạy MySQL 8.4 và tạo tài khoản có quyền tạo/cập nhật schema của mình.
+`database update` có thể tạo database nếu tài khoản được cấp quyền tương ứng;
+nếu không, nhờ quản trị MySQL tạo sẵn database `QuanLyKhoHang` và cấp quyền trên
+schema này. Các lệnh migration có thể thay đổi bảng, cần tài khoản phù hợp.
 
-Chưa cần MySQL để build hoặc mở cửa sổ khung. Cần MySQL sau khi tích hợp DAL.
+DAL đọc duy nhất biến môi trường `QUANLYKHO_CONNECTION_STRING`. Mỗi người thay
+`YOUR_USER`/`YOUR_PASSWORD` trong ví dụ bằng tài khoản MySQL của máy mình.
+
+PowerShell trên Windows:
+
+```powershell
+$env:QUANLYKHO_CONNECTION_STRING = 'Server=127.0.0.1;Port=3306;Database=QuanLyKhoHang;User ID=YOUR_USER;Password=YOUR_PASSWORD;'
+```
+
+Terminal macOS/Linux:
+
+```sh
+export QUANLYKHO_CONNECTION_STRING='Server=127.0.0.1;Port=3306;Database=QuanLyKhoHang;User ID=YOUR_USER;Password=YOUR_PASSWORD;'
+```
+
+Thiết lập trên áp dụng cho terminal hiện tại và các tiến trình được mở từ đó.
+Nếu chạy ứng dụng qua Visual Studio, cần cấu hình biến trong môi trường của IDE
+hoặc mở IDE từ môi trường đã có biến. Không chỉnh `GUI/App.config` để kết nối;
+không có cơ chế tự đọc `.env` hoặc `appsettings.Local.json` trong phiên bản này.
+
+### Tạo/cập nhật database
+
+Chạy từ thư mục gốc repository sau khi thiết lập biến môi trường:
+
+```powershell
+dotnet tool restore
+dotnet restore QuanLyKhoHang.sln
+dotnet build QuanLyKhoHang.sln --configuration Release --no-restore
+dotnet ef database update --project src/QuanLyKhoHang.DAL --startup-project src/QuanLyKhoHang.DAL --configuration Release --no-build
+dotnet ef migrations list --project src/QuanLyKhoHang.DAL --startup-project src/QuanLyKhoHang.DAL --configuration Release --no-build
+```
+
+Dùng DAL làm startup để công cụ không phải chạy WinForms. Trên MySQL sẽ có năm
+bảng `SanPham`, `NhapKho`, `ChiTietNhap`, `XuatKho`, `ChiTietXuat` và bảng công cụ
+`__EFMigrationsHistory`. Không có bảng `BaoCao`. Chạy lại update sẽ không tạo lại
+bảng hoặc thêm một migration trùng.
+
+Database dùng `utf8mb4`/`utf8mb4_0900_ai_ci`; tiền `decimal(15,2)`; mã tự tăng;
+khóa ngoại giữ lịch sử bằng `RESTRICT`. Chi tiết xem
+[kiến trúc/database](kien-truc-va-database.md) và [quản lý migration](../src/QuanLyKhoHang.DAL/Migrations/README.md).
+
+### Cách dùng trong DAO
+
+```csharp
+var factory = AppDbContextFactory.FromEnvironment();
+using var context = factory.CreateDbContext();
+// Truy vấn/lưu dữ liệu trong DAO; dispose khi xong đơn vị công việc.
+```
+
+Factory tạo context mới, không dùng một context tĩnh cho toàn ứng dụng.
+Khi lưu phiếu, dùng cùng một context/transaction cho phiếu, mọi chi tiết và tồn.
+Các thao tác giữ nhiều dòng sản phẩm cần thống nhất khóa theo thứ tự mã tăng dần.
+Chỉ thêm chi tiết vào DbSet không tự cập nhật tồn hoặc kiểm tra xuất vượt tồn.
+
+BUS/DAO/Form chức năng hiện chưa được triển khai. GUI vẫn mở `FrmMain` rỗng.
+Không cần MySQL để build hoặc mở Form khung; cần MySQL khi chạy truy vấn/migration.
+
+### Kiểm thử nền tảng
+
+Chỉ chạy các test cấu hình không cần database:
+
+```powershell
+dotnet test tests/QuanLyKhoHang.DAL.Tests --configuration Release --filter Category=Unit
+```
+
+Để chạy toàn bộ test, dùng MySQL kiểm thử riêng. Thiết lập
+`QUANLYKHO_TEST_CONNECTION_STRING` bằng tài khoản được phép tạo/xóa database
+kiểm thử. Ví dụ PowerShell, thay các giá trị mẫu bằng tài khoản cục bộ:
+
+```powershell
+$env:QUANLYKHO_TEST_CONNECTION_STRING = 'Server=127.0.0.1;Port=3306;Database=QuanLyKhoHang_Test;User ID=YOUR_TEST_USER;Password=YOUR_TEST_PASSWORD;'
+dotnet test tests/QuanLyKhoHang.DAL.Tests --configuration Release
+```
+
+macOS/Linux dùng `export QUANLYKHO_TEST_CONNECTION_STRING='...'` với cùng định dạng.
+Fixture tự thay tên database thành `QuanLyKhoHang_Test_<Guid>`, áp dụng migration
+và xóa database ngẫu nhiên đó khi xong; không xóa database ghi trong chuỗi đầu vào.
+Các test kiểm tra schema, áp dụng migration lặp, Unicode/decimal/mặc định dữ liệu,
+khóa ngoại, CHECK và rollback giao dịch. Đây là kiểm thử nền tảng; chưa nghiệm thu
+nghiệp vụ DAO/BUS/Form nhập/xuất. Nếu không cấu hình MySQL, các integration test báo
+lỗi rõ ràng, không được tự bỏ qua và ghi là đạt.
 
 ## 5. Kiểm tra trước khi bàn giao
 
