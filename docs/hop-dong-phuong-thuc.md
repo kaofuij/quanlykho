@@ -1,8 +1,8 @@
 # Hợp đồng phương thức cần triển khai
 
 Các chữ ký dưới đây là đề xuất cụ thể hóa tài liệu gốc để các thành viên
-phối hợp. **Chưa có các phương thức này trong mã nguồn**; lớp hiện tại là khung
-rỗng. Cả nhóm rà soát trước khi gọi chéo hoặc đổi hợp đồng.
+phối hợp. **API sản phẩm đã được triển khai**; API nhập/xuất/thống kê vẫn là hợp
+đồng cho các thành viên phụ trách. Khi thay đổi chữ ký phải cập nhật tài liệu này.
 
 Quy ước chung: API public của BUS/DAO là instance method; giai đoạn đầu dùng
 đồng bộ. Mã tạo mới trả về khóa sau khi lưu thành công; truy vấn một mã không
@@ -20,6 +20,7 @@ int Insert(SanPham sp);
 void Update(SanPham sp);
 void Delete(int maSP);
 List<SanPham> Search(string keyword);
+List<SanPham> Search(string keyword, string? danhMuc, bool? trangThai);
 List<SanPham> Filter(string? danhMuc, bool? trangThai);
 
 // SanPhamBUS
@@ -29,11 +30,17 @@ int ThemSanPham(SanPham sp);
 void SuaSanPham(SanPham sp);
 void XoaSanPham(int maSP);
 List<SanPham> TimKiemSanPham(string keyword);
+List<SanPham> TimKiemSanPham(string keyword, string? danhMuc, bool? trangThai);
 List<SanPham> LocSanPham(string? danhMuc, bool? trangThai);
 ```
 
+API sản phẩm triển khai qua `ISanPhamDAO` và `ISanPhamBUS`; constructor mặc định
+dùng cấu hình môi trường khi có thao tác, constructor nhận interface/factory
+cho phép kiểm thử và tích hợp.
+
 Từ khóa rỗng trả toàn bộ; tìm theo tên hoặc mã nếu từ khóa là số nguyên.
-`null` ở một bộ lọc nghĩa là không lọc tiêu chí đó. `Delete` thực hiện quy tắc
+`null` ở một bộ lọc nghĩa là không lọc tiêu chí đó. Overload ba tham số kết hợp
+từ khóa, danh mục và trạng thái trong cùng truy vấn; các chữ ký cũ vẫn giữ nguyên. `Delete` thực hiện quy tắc
 xóa hoặc ngừng kinh doanh tại thời điểm lưu, không làm mất lịch sử. Khi mở phiếu,
 TV2/TV3 lấy sản phẩm đang kinh doanh và đọc tồn hiện tại, không tự sửa tồn qua API này.
 

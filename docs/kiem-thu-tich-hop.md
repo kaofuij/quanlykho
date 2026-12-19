@@ -88,3 +88,20 @@ thử riêng. Đây là kết quả của tầng dữ liệu, chưa kiểm thử
 
 Các ca `SP`, `NK`, `XK`, `TK`, `TH` dành cho chức năng vẫn chờ triển khai/tích hợp;
 không coi các test nền tảng này là nghiệm thu DAO/BUS/Form.
+
+## 6. Kết quả phần sản phẩm ngày 20/12/2026
+
+- 55/55 test đạt trên MySQL 8.4.13: 26 unit test và 29 integration test; không bỏ qua.
+- Bao gồm các yêu cầu `SP-01..07`: thêm với tồn 0; từ chối tên rỗng/quá dài, giá
+  âm/quá miền/quá hai chữ số lẻ và mã tự nhập; CRUD, tìm mã/tên, lọc kết hợp;
+  xóa hàng chưa giao dịch, ngừng kinh doanh hàng có lịch sử; sửa dữ liệu cũ vẫn giữ tồn mới.
+- Trường hợp giao dịch nhập đang khóa sản phẩm: thao tác xóa chờ commit rồi đọc
+  lịch sử mới và ngừng kinh doanh, giữ đủ phiếu/chi tiết và tồn đã cập nhật.
+- Native Windows smoke test kiểm tra Form, trường chỉ đọc, định dạng tiền Việt,
+  CRUD, bộ lọc kết hợp, không có kết quả, xác nhận/hủy xóa, ngăn lưu lặp và xử lý lỗi.
+- Smoke test dùng BUS thật/DAO bộ nhớ, xuất ảnh và báo cáo JSON; integration test
+  kiểm tra DAO/BUS với MySQL thật. Hai nhóm có phạm vi riêng, không thay thế nhau.
+
+Chưa dùng thử trên máy Windows cá nhân của người dùng hoặc kiểm thử điều hướng
+`FrmMain`/nghiệp vụ nhập/xuất/thống kê của các thành viên khác. Các bước đó thuộc
+nghiệm thu trên môi trường đích và tích hợp nhóm, không phải chức năng đã chạy.

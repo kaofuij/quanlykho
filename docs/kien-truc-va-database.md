@@ -19,7 +19,9 @@ truy vấn database. `BaoCao` là DTO, không tạo DbSet/bảng cho DTO này.
 Chỉ có một định nghĩa `AppDbContext`; mỗi thao tác có vòng đời context phù hợp.
 
 Project references tuân theo bảng trên. Nền tảng DAL/Entity đã có mã;
-các DAO/BUS và Form chức năng vẫn là khung, chưa có nghiệp vụ nhập/xuất/sản phẩm.
+DAO/BUS/Form sản phẩm đã có mã; các chức năng nhập/xuất/thống kê vẫn là khung.
+Sản phẩm có thêm interface phục vụ inject/test và overload tìm kiếm kết hợp bộ lọc,
+giữ nguyên API trước đó. Xem hướng dẫn sản phẩm và hợp đồng phương thức.
 
 ## 2. Mô hình dữ liệu cần triển khai
 

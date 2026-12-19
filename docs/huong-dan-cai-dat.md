@@ -113,7 +113,8 @@ Khi lưu phiếu, dùng cùng một context/transaction cho phiếu, mọi chi t
 Các thao tác giữ nhiều dòng sản phẩm cần thống nhất khóa theo thứ tự mã tăng dần.
 Chỉ thêm chi tiết vào DbSet không tự cập nhật tồn hoặc kiểm tra xuất vượt tồn.
 
-BUS/DAO/Form chức năng hiện chưa được triển khai. GUI vẫn mở `FrmMain` rỗng.
+BUS/DAO/Form sản phẩm đã được triển khai; xem [hướng dẫn chạy sản phẩm](huong-dan-san-pham.md).
+GUI mặc định vẫn mở `FrmMain` rỗng của TV4; dùng ManualRunner để mở sản phẩm độc lập.
 Không cần MySQL để build hoặc mở Form khung; cần MySQL khi chạy truy vấn/migration.
 
 ### Kiểm thử nền tảng
@@ -138,7 +139,7 @@ Fixture tự thay tên database thành `QuanLyKhoHang_Test_<Guid>`, áp dụng m
 và xóa database ngẫu nhiên đó khi xong; không xóa database ghi trong chuỗi đầu vào.
 Các test kiểm tra schema, áp dụng migration lặp, Unicode/decimal/mặc định dữ liệu,
 khóa ngoại, CHECK và rollback giao dịch. Đây là kiểm thử nền tảng; chưa nghiệm thu
-nghiệp vụ DAO/BUS/Form nhập/xuất. Nếu không cấu hình MySQL, các integration test báo
+nghiệp vụ DAO/BUS/Form nhập/xuất. Bộ test cũng đã có CRUD, tìm/lọc và các quy tắc sản phẩm. Nếu không cấu hình MySQL, các integration test báo
 lỗi rõ ràng, không được tự bỏ qua và ghi là đạt.
 
 ## 5. Kiểm tra trước khi bàn giao

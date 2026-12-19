@@ -14,7 +14,7 @@
   MySQL/EF Core và công cụ migration. Thông báo nhóm khi sửa phần này.
 
 Nền tảng dữ liệu đã được triển khai: năm Entity, EF Core/MySQL, context/factory,
-mapping, migration và bộ kiểm thử. DAO/BUS/Form sản phẩm vẫn chờ triển khai.
+mapping, migration và bộ kiểm thử. DAO/BUS/Form sản phẩm đã triển khai; chạy độc lập theo [hướng dẫn sản phẩm](../huong-dan-san-pham.md).
 
 ## A. Nền tảng dữ liệu đã triển khai
 
@@ -48,14 +48,26 @@ và hiển thị tồn chỉ đọc. GUI gọi BUS; không dùng context/DAO tro
 ## C. Tiêu chí bàn giao
 
 - [x] Entity SanPham và mapping hoàn chỉnh.
-- [ ] DAO và BUS theo hợp đồng đã thống nhất.
-- [ ] CRUD, tìm kiếm, lọc hoạt động trên MySQL thật.
-- [ ] Từ chối tên rỗng, tên quá dài, giá âm; mã không do người dùng nhập tùy ý.
-- [ ] Tạo mới luôn tồn 0; sửa thông tin không thay tồn sau giao dịch.
-- [ ] Có lịch sử thì ngừng kinh doanh, không xóa lịch sử.
-- [ ] Đã kiểm tra nhóm ca `SP` và nền tảng trong tài liệu kiểm thử.
-- [ ] Build thành công, có ảnh Form và kết quả kiểm thử trong PR.
+- [x] DAO và BUS theo hợp đồng đã thống nhất.
+- [x] CRUD, tìm kiếm, lọc hoạt động trên MySQL thật.
+- [x] Từ chối tên rỗng, tên quá dài, giá âm; mã không do người dùng nhập tùy ý.
+- [x] Tạo mới luôn tồn 0; sửa thông tin không thay tồn sau giao dịch.
+- [x] Có lịch sử thì ngừng kinh doanh, không xóa lịch sử.
+- [x] Đã kiểm tra nhóm ca `SP` và nền tảng trong tài liệu kiểm thử.
+- [x] Build thành công; có smoke test native Windows, ảnh Form và kết quả kiểm thử.
+- [ ] Người dùng thử trên máy Windows cá nhân và nhóm review/ghép PR.
+- [ ] TV4 ghép điều hướng `FrmMain` và nhóm chạy kiểm thử tích hợp các chức năng.
 
 Nền tảng đã có Entity phiếu/chi tiết dùng chung để kiểm tra lịch sử. Cần phối hợp
 TV2/TV3 về cách dùng transaction/khóa sản phẩm khi tích hợp nghiệp vụ. Không tự
 sửa DAO/BUS/Form chức năng của thành viên khác để xử lý thiếu phần tích hợp.
+
+## D. Kết quả phần sản phẩm
+
+- 55/55 test nền tảng/BUS/DAO đạt trên MySQL 8.4.13: 26 unit và 29 integration test.
+- Có kiểm tra xóa đồng thời với giao dịch mới, bảo toàn lịch sử và tồn kho.
+- Workflow Windows chạy Form thật với BUS thật/DAO bộ nhớ để kiểm tra các thao tác
+  giao diện, xuất ảnh và tạo bản Windows x64 kèm runtime. Đây là kiểm thử UI;
+  dữ liệu MySQL thật được kiểm tra bởi bộ integration test riêng.
+- Phần lập trình TV1 đã hoàn thành. Review/merge, dùng thử trên máy cá nhân và
+  tích hợp vào các chức năng của nhóm vẫn cần thực hiện theo quy trình bàn giao.

@@ -1,6 +1,6 @@
 # Kế hoạch hoàn thành công việc thành viên 1
 
-Trạng thái: **đã duyệt; nền tảng đã triển khai, chức năng sản phẩm chưa làm**.
+Trạng thái: **đã hoàn thành lập trình nền tảng và chức năng sản phẩm; chờ review/tích hợp nhóm**.
 Ngày lập: 19/12/2026. Cập nhật tiến độ: 20/12/2026.
 Mốc mã nguồn tham chiếu: `6eac2c7` trên `main`.
 
@@ -21,9 +21,10 @@ Phần việc gồm hai gói bàn giao:
 | B — Quản lý sản phẩm | Entity, DAO, BUS, FrmSanPham, tìm kiếm/lọc, xóa hoặc ngừng kinh doanh | Thao tác thực tế trên Windows/MySQL đúng nghiệp vụ, qua kiểm thử và có hướng dẫn bàn giao |
 
 Tiến độ hiện tại: gói A đã có năm Entity, EF/context/factory, mapping, migration
-và 28/28 test nền tảng đạt trên MySQL thật. Theo phạm vi được bổ sung ngày
+và bộ kiểm thử. Hiện 55/55 test nền tảng/sản phẩm đạt trên MySQL thật, kèm smoke test native Windows. Theo phạm vi được bổ sung ngày
 20/12/2026, TV1 khai báo cả bốn Entity nhập/xuất; nghiệp vụ và Form vẫn do TV2/TV3
-phụ trách. Gói B chưa triển khai. Các checklist bên dưới giữ thứ tự kế hoạch;
+phụ trách. Gói B đã có DAO/BUS/Form, tìm/lọc kết hợp và runner Windows riêng.
+Các checklist bên dưới ghi nhận tiến độ hiện tại;
 xem [phân công TV1](phan-cong/thanh-vien-1-san-pham.md) để theo dõi phần đã xong.
 
 Yêu cầu gốc: [phân công TV1](phan-cong/thanh-vien-1-san-pham.md),
@@ -99,13 +100,13 @@ Design-time factory phù hợp khi startup phụ thuộc nền tảng, theo
 
 **Công việc**
 
-- [ ] Tạo nhánh `feature/san-pham` từ `main` cập nhật; không phát triển trực tiếp trên `main`.
+- [x] Tạo nhánh `feature/san-pham` từ `main` cập nhật; không phát triển trực tiếp trên `main`.
 - [ ] Chuẩn bị .NET SDK 10/Visual Studio và workload desktop trên máy Windows đã có.
-- [ ] Kiểm tra .NET SDK, MySQL 8.4 và khả năng kết nối tới database phát triển.
-- [ ] Rà soát tên trường/navigation, API BUS/DAO và quy tắc xóa, sửa tồn với nhóm.
-- [ ] Đề nghị TV2 bàn giao `NhapKho`, `ChiTietNhap`; TV3 bàn giao `XuatKho`, `ChiTietXuat`
-  bằng các PR Entity sớm, chưa cần chờ hoàn thành chức năng.
-- [ ] Chốt cách khởi tạo DAO/BUS và cơ chế transaction/khóa sản phẩm với TV2/TV3.
+- [x] Kiểm tra .NET SDK, MySQL 8.4 và khả năng kết nối tới database phát triển.
+- [x] Rà soát tên trường/navigation, API BUS/DAO và quy tắc xóa, sửa tồn theo tài liệu đã duyệt.
+- [x] Bổ sung `NhapKho`, `ChiTietNhap`, `XuatKho`, `ChiTietXuat` theo phạm vi người dùng giao thêm.
+- [x] Bàn giao cách khởi tạo DAO/BUS và quy ước transaction/khóa sản phẩm trong tài liệu.
+- [ ] TV2/TV3 áp dụng và xác nhận quy ước khi tích hợp nghiệp vụ của họ.
 
 **Đầu ra:** môi trường tái lập được trên máy phát triển và máy Windows kiểm thử,
 cùng danh sách phụ thuộc rõ ràng. Kiểm tra mở solution và Designer trên Windows
@@ -123,11 +124,11 @@ sớm, trước khi hoàn thiện toàn bộ giao diện.
 
 **Công việc**
 
-- [ ] Khai báo đủ thuộc tính `SanPham` và collection navigation theo schema hiện có.
-- [ ] Thêm/pin package và công cụ như mục 3; xác nhận không có phiên bản xung đột.
-- [ ] Thiết lập nguồn connection string, kiểm tra thiếu cấu hình và cách thông báo lỗi.
-- [ ] Tách khởi tạo context dùng chung để các DAO khác có thể dùng cùng một cách.
-- [ ] Nhận và rà soát bốn Entity của TV2/TV3; không tự hoàn thiện file của họ khi chưa thống nhất.
+- [x] Khai báo đủ thuộc tính `SanPham` và collection navigation theo schema hiện có.
+- [x] Thêm/pin package và công cụ như mục 3; xác nhận không có phiên bản xung đột.
+- [x] Thiết lập nguồn connection string, kiểm tra thiếu cấu hình và cách thông báo lỗi.
+- [x] Tách khởi tạo context dùng chung để các DAO khác có thể dùng cùng một cách.
+- [x] Bổ sung/rà soát bốn Entity theo schema sau khi được người dùng đồng ý; giữ nghiệp vụ và Form cho TV2/TV3.
 
 **Kiểm tra đạt:** restore/build được; dữ liệu tiếng Việt và chuỗi kết nối dùng đúng
 provider; cấu hình sai được báo rõ và không đưa mật khẩu ra giao diện/log.
@@ -149,19 +150,19 @@ Không bỏ kiểm tra lịch sử hoặc coi Entity rỗng là mô hình dữ l
 
 **Công việc**
 
-- [ ] Mapping PK tự tăng, FK, quan hệ, kiểu tiền, chuỗi, giá trị mặc định và quy tắc xóa.
-- [ ] Bảo đảm `BaoCao` không thành bảng; schema nghiệp vụ chỉ gồm năm bảng đã thống nhất.
-- [ ] Xác minh EF CLI tạo được context từ DAL mà không cần chạy GUI.
-- [ ] Tạo `InitialCreate`, đọc migration và SQL sinh ra trước khi áp dụng.
-- [ ] Áp dụng lên database kiểm thử mới, kiểm tra bảng nghiệp vụ cùng bảng lịch sử migration.
-- [ ] Chạy cập nhật lần nữa để xác nhận không tạo lại schema hoặc migration thừa.
-- [ ] Thử truy vấn sản phẩm và kiểm tra tên tiếng Việt, decimal, mặc định tồn/trạng thái.
-- [ ] Ghi đầy đủ lệnh cài tool, cấu hình kết nối, áp dụng migration cho thành viên khác.
+- [x] Mapping PK tự tăng, FK, quan hệ, kiểu tiền, chuỗi, giá trị mặc định và quy tắc xóa.
+- [x] Bảo đảm `BaoCao` không thành bảng; schema nghiệp vụ chỉ gồm năm bảng đã thống nhất.
+- [x] Xác minh EF CLI tạo được context từ DAL mà không cần chạy GUI.
+- [x] Tạo `InitialCreate`, đọc migration và SQL sinh ra trước khi áp dụng.
+- [x] Áp dụng lên database kiểm thử mới, kiểm tra bảng nghiệp vụ cùng bảng lịch sử migration.
+- [x] Chạy cập nhật lần nữa để xác nhận không tạo lại schema hoặc migration thừa.
+- [x] Thử truy vấn sản phẩm và kiểm tra tên tiếng Việt, decimal, mặc định tồn/trạng thái.
+- [x] Ghi đầy đủ lệnh cài tool, cấu hình kết nối, áp dụng migration cho thành viên khác.
 
 **Kiểm tra đạt:** `NT-01`, `NT-02`, `NT-03`; một máy/database khác làm theo
 tài liệu có thể dựng cùng schema. Không dùng `EnsureCreated()` thay quy trình migration.
 
-**Bàn giao A:** PR nền tảng gồm Entity SanPham, EF/context/config/mapping/migration
+**Bàn giao A:** phần nền tảng trong PR #1 gồm Entity SanPham, EF/context/config/mapping/migration
 và tài liệu. Các Entity của người khác đi qua PR của người phụ trách hoặc một PR
 chung đã thống nhất, để tránh tạo cùng nội dung trên nhiều nhánh.
 
@@ -171,14 +172,14 @@ chung đã thống nhất, để tránh tạo cùng nội dung trên nhiều nh�
 
 **Công việc**
 
-- [ ] Triển khai `GetAll`, `GetById`, `Insert`, `Update`, `Delete`, `Search`, `Filter`
+- [x] Triển khai `GetAll`, `GetById`, `Insert`, `Update`, `Delete`, `Search`, `Filter`
   theo kiểu trả về trong hợp đồng hiện có.
-- [ ] Truy vấn danh sách trả dữ liệu đã materialize, không đưa `IQueryable`/context lên GUI.
-- [ ] Truy vấn chỉ đọc không giữ tracking không cần thiết; trả danh sách rỗng hoặc `null` đúng hợp đồng.
-- [ ] Thêm trả mã đã lưu; sửa chỉ cập nhật tên, danh mục, đơn vị, giá và trạng thái cho phép.
-- [ ] Tìm theo mã hoặc tên; bộ lọc danh mục/trạng thái có lựa chọn tất cả.
-- [ ] Xóa/ngừng kinh doanh theo lịch sử nhập và xuất; xử lý cạnh tranh phát sinh giao dịch mới.
-- [ ] Lỗi kỹ thuật không bị chuyển thành list rỗng hoặc thông báo lưu thành công.
+- [x] Truy vấn danh sách trả dữ liệu đã materialize, không đưa `IQueryable`/context lên GUI.
+- [x] Truy vấn chỉ đọc không giữ tracking không cần thiết; trả danh sách rỗng hoặc `null` đúng hợp đồng.
+- [x] Thêm trả mã đã lưu; sửa chỉ cập nhật tên, danh mục, đơn vị, giá và trạng thái cho phép.
+- [x] Tìm theo mã hoặc tên; bộ lọc danh mục/trạng thái có lựa chọn tất cả.
+- [x] Xóa/ngừng kinh doanh theo lịch sử nhập và xuất; xử lý cạnh tranh phát sinh giao dịch mới.
+- [x] Lỗi kỹ thuật không bị chuyển thành list rỗng hoặc thông báo lưu thành công.
 
 **Kiểm tra đạt:** thực hiện được trên MySQL thật, không xóa lịch sử và không
 ghi đè tồn sau giao dịch. Thử dữ liệu lịch sử bằng fixture kiểm thử, không cần
@@ -190,13 +191,13 @@ triển khai nghiệp vụ nhập/xuất của TV2/TV3 để kiểm tra DAO sả
 
 **Công việc**
 
-- [ ] Triển khai đầy đủ API sản phẩm đã ghi trong hợp đồng.
-- [ ] Trim và kiểm tra tên; từ chối rỗng/toàn khoảng trắng và độ dài vượt schema.
-- [ ] Kiểm tra độ dài danh mục/đơn vị; giá không âm và nằm trong miền `decimal(15,2)`.
-- [ ] Thêm luôn tạo tồn 0; từ chối/sửa dữ liệu không cho phép theo quy tắc thống nhất.
-- [ ] Kiểm tra mã khi sửa/xóa; mã không tồn tại phải báo đúng, không im lặng thành công.
-- [ ] Phân biệt lỗi đầu vào, lỗi nghiệp vụ và lỗi truy cập dữ liệu để Form hiển thị phù hợp.
-- [ ] Bàn giao `GetById`, `GetAll`, lọc trạng thái cho TV2/TV3 dùng khi chọn sản phẩm.
+- [x] Triển khai đầy đủ API sản phẩm đã ghi trong hợp đồng.
+- [x] Trim và kiểm tra tên; từ chối rỗng/toàn khoảng trắng và độ dài vượt schema.
+- [x] Kiểm tra độ dài danh mục/đơn vị; giá không âm và nằm trong miền `decimal(15,2)`.
+- [x] Thêm luôn tạo tồn 0; từ chối/sửa dữ liệu không cho phép theo quy tắc thống nhất.
+- [x] Kiểm tra mã khi sửa/xóa; mã không tồn tại phải báo đúng, không im lặng thành công.
+- [x] Phân biệt lỗi đầu vào, lỗi nghiệp vụ và lỗi truy cập dữ liệu để Form hiển thị phù hợp.
+- [x] Bàn giao `GetById`, `GetAll`, lọc trạng thái cho TV2/TV3 dùng khi chọn sản phẩm.
 
 **Kiểm tra đạt:** gọi BUS với dữ liệu sai không làm thay đổi database; dữ liệu hợp lệ
 được chuyển xuống DAO; sửa thông tin không thay tồn. Không để validation chỉ tồn tại ở Form.
@@ -207,16 +208,16 @@ triển khai nghiệp vụ nhập/xuất của TV2/TV3 để kiểm tra DAO sả
 
 **Công việc**
 
-- [ ] Bố trí vùng thông tin sản phẩm, thao tác, tìm kiếm/bộ lọc và bảng danh sách.
-- [ ] Giữ tên control theo phân công; thêm hiển thị tồn chỉ đọc, trạng thái kinh doanh
+- [x] Bố trí vùng thông tin sản phẩm, thao tác, tìm kiếm/bộ lọc và bảng danh sách.
+- [x] Giữ tên control theo phân công; thêm hiển thị tồn chỉ đọc, trạng thái kinh doanh
   và bộ lọc danh mục/trạng thái với lựa chọn tất cả.
-- [ ] Mã chỉ đọc; không cho thêm/sửa/xóa trực tiếp trên DataGridView ngoài luồng BUS.
-- [ ] Chọn một dòng đưa dữ liệu lên vùng nhập; bật/tắt nút sửa/xóa theo lựa chọn.
-- [ ] Thêm/sửa qua BUS; parse giá phù hợp thiết lập số tiếng Việt và thông báo lỗi tại trường nhập.
-- [ ] Xác nhận trước xóa/ngừng kinh doanh; cập nhật nhãn/thông báo theo kết quả thực tế.
-- [ ] Tìm kiếm, lọc, làm mới và trạng thái không có kết quả hoạt động rõ ràng.
-- [ ] Ngăn bấm lưu liên tục; không hiển thị thành công khi database lỗi.
-- [ ] Thêm runner kiểm thử riêng tại `tests/QuanLyKhoHang.GUI.ManualRunner/`
+- [x] Mã chỉ đọc; không cho thêm/sửa/xóa trực tiếp trên DataGridView ngoài luồng BUS.
+- [x] Chọn một dòng đưa dữ liệu lên vùng nhập; bật/tắt nút sửa/xóa theo lựa chọn.
+- [x] Thêm/sửa qua BUS; parse giá phù hợp thiết lập số tiếng Việt và thông báo lỗi tại trường nhập.
+- [x] Xác nhận trước xóa/ngừng kinh doanh; cập nhật nhãn/thông báo theo kết quả thực tế.
+- [x] Tìm kiếm, lọc, làm mới và trạng thái không có kết quả hoạt động rõ ràng.
+- [x] Ngăn bấm lưu liên tục; không hiển thị thành công khi database lỗi.
+- [x] Thêm runner kiểm thử riêng tại `tests/QuanLyKhoHang.GUI.ManualRunner/`
   tham chiếu GUI và chỉ mở `FrmSanPham`; dùng trên Windows để thử độc lập với TV4.
   Giữ `GUI/Program.cs` khởi động `FrmMain` theo quy ước chung.
 
@@ -231,16 +232,16 @@ Nếu muốn ghép từ khóa và hai bộ lọc cùng lúc, thống nhất thê
 
 **Công việc**
 
-- [ ] Tạo bộ kiểm thử phù hợp cho quy tắc BUS và các bất biến quan trọng ở DAL;
+- [x] Tạo bộ kiểm thử phù hợp cho quy tắc BUS và các bất biến quan trọng ở DAL;
   dự kiến đặt tại `tests/QuanLyKhoHang.Tests/`, không dùng test giả lập thay bằng chứng MySQL.
-- [ ] Dùng `QUANLYKHO_TEST_CONNECTION_STRING` trỏ riêng tới database kiểm thử;
+- [x] Dùng `QUANLYKHO_TEST_CONNECTION_STRING` trỏ riêng tới database kiểm thử;
   fixture tự tạo dữ liệu và dọn phần dữ liệu của test, không dùng database đang làm việc.
-- [ ] Chạy toàn bộ ca `NT-01..03`, `SP-01..07` trong tài liệu kiểm thử.
-- [ ] Thử thêm các ca dưới đây và ghi kết quả thực tế.
-- [ ] Chạy build Release và thử mở Form/Designer trên Windows.
+- [x] Chạy toàn bộ ca `NT-01..03`, `SP-01..07` trong tài liệu kiểm thử.
+- [x] Thử thêm các ca dưới đây và ghi kết quả thực tế.
+- [x] Build Release và tự động mở/thao tác Form trên Windows; xuất ảnh giao diện.
 - [ ] Phối hợp TV2/TV3 kiểm tra việc chọn sản phẩm và thay đổi tồn sau giao dịch.
 - [ ] Phối hợp TV4 tích hợp `FrmSanPham` vào `FrmMain`, kiểm tra đóng/mở/làm mới.
-- [ ] Ghi ảnh Form, kết quả test, cách cấu hình, các hạn chế còn lại trong PR sản phẩm.
+- [x] Ghi ảnh Form, kết quả test, cách cấu hình, các hạn chế còn lại trong PR sản phẩm.
 
 | Ca bổ sung | Kết quả bắt buộc |
 | --- | --- |
@@ -257,7 +258,7 @@ Nếu muốn ghép từ khóa và hai bộ lọc cùng lúc, thống nhất thê
 Không ghi ca chưa chạy là đạt. Nếu môi trường Windows/MySQL chưa được cài đủ hoặc Entity chưa sẵn,
 ghi chính xác mốc đang chờ; phần đó chưa đủ điều kiện nghiệm thu.
 
-**Bàn giao B:** PR quản lý sản phẩm gồm DAO/BUS/Form, kiểm thử và tài liệu liên quan;
+**Bàn giao B:** phần sản phẩm trong PR #1 gồm DAO/BUS/Form, kiểm thử và tài liệu liên quan;
 không kèm mã chức năng nhập/xuất/thống kê thuộc người khác.
 
 ## 5. Phối hợp với các thành viên
@@ -307,21 +308,24 @@ bản kiểm thử. Đây là ước lượng, không phải lịch đã cam k�
 | Buổi 8–9 nếu cần | Mốc 6, xử lý ca lỗi/đồng thời, tích hợp và PR sản phẩm |
 
 Các nhóm commit nên tách: Entity/hợp đồng → EF/cấu hình → mapping/migration →
-DAO → BUS → Form → kiểm thử/tài liệu. PR nền tảng ghép trước PR sản phẩm;
-sau khi PR đầu đã ghép, cập nhật nhánh trước khi tiếp tục phần còn lại.
+DAO → BUS → Form → kiểm thử/tài liệu. Nền tảng và sản phẩm được tách commit trong PR #1 để review;
+nhóm cập nhật main sau khi PR được duyệt và ghép.
 
 ## 7. Checklist nghiệm thu cuối cùng
 
-- [ ] Máy khác có thể áp dụng migration bằng tài liệu, không cần hỏi lại cách cấu hình.
-- [ ] Schema năm bảng đúng; DTO báo cáo không thành bảng; có đầy đủ migration/model snapshot.
-- [ ] Toàn bộ API sản phẩm theo hợp đồng đã được triển khai và dùng được từ phần khác.
-- [ ] CRUD, tìm kiếm, lọc, ngừng kinh doanh hoạt động trên Windows/MySQL.
-- [ ] Tồn luôn được bảo vệ khi thêm/sửa; lịch sử được bảo vệ khi xóa.
-- [ ] Có kết quả thật cho các ca kiểm thử nền tảng/sản phẩm và ca dữ liệu cạnh tranh.
-- [ ] Build Release thành công; Form/Designer đã được kiểm tra trên Windows.
-- [ ] Không có mật khẩu/config cục bộ hoặc `bin/obj` trong commit.
-- [ ] PR nền tảng và PR sản phẩm đã được review, tài liệu đã cập nhật.
+- [x] Máy khác có thể áp dụng migration bằng tài liệu, không cần hỏi lại cách cấu hình.
+- [x] Schema năm bảng đúng; DTO báo cáo không thành bảng; có đầy đủ migration/model snapshot.
+- [x] Toàn bộ API sản phẩm theo hợp đồng đã được triển khai và dùng được từ phần khác.
+- [x] CRUD, tìm kiếm, lọc, ngừng kinh doanh hoạt động trên Windows/MySQL.
+- [x] Tồn luôn được bảo vệ khi thêm/sửa; lịch sử được bảo vệ khi xóa.
+- [x] Có kết quả thật cho các ca kiểm thử nền tảng/sản phẩm và ca dữ liệu cạnh tranh.
+- [x] Build Release thành công; Form đã chạy smoke test native Windows.
+- [ ] Người dùng thử trên Windows cá nhân và mở Visual Studio Designer.
+- [x] Không có mật khẩu/config cục bộ hoặc `bin/obj` trong commit.
+- [x] Tài liệu và nội dung PR bàn giao đầy đủ phần nền tảng/sản phẩm.
+- [ ] Nhóm review và ghép PR #1 vào main.
 
 Người dùng đã duyệt triển khai và cho phép bổ sung bốn Entity nhập/xuất dùng
-chung để hoàn thành nền tảng. Mốc nền tảng đã được thực hiện; các bước DAO/BUS/Form
-sản phẩm vẫn là công việc tiếp theo, chưa được tính là hoàn thành.
+chung để hoàn thành nền tảng. Mốc nền tảng và DAO/BUS/Form sản phẩm đã được thực hiện, có kiểm thử và tài liệu
+bàn giao. Review/merge, thử trên máy Windows cá nhân và tích hợp cùng nhóm vẫn
+là các bước nghiệm thu tiếp theo, không thay phần nhập/xuất/thống kê của người khác.
