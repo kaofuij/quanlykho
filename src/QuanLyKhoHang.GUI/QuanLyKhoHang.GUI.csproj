@@ -6,6 +6,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="QuanLyKhoHang.GUI.ManualRunner" />
     <ProjectReference Include="../QuanLyKhoHang.BUS/QuanLyKhoHang.BUS.csproj" />
     <ProjectReference Include="../QuanLyKhoHang.Entity/QuanLyKhoHang.Entity.csproj" />
   </ItemGroup>

@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/QuanLyKhoHang.DAL/QuanLyKhoHang.DAL.csproj" />
+    <ProjectReference Include="../../src/QuanLyKhoHang.BUS/QuanLyKhoHang.BUS.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
 
