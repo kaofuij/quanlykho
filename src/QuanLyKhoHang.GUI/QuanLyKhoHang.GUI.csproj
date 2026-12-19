@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../QuanLyKhoHang.BUS/QuanLyKhoHang.BUS.csproj" />
+    <ProjectReference Include="../QuanLyKhoHang.Entity/QuanLyKhoHang.Entity.csproj" />
+  </ItemGroup>
+</Project>
