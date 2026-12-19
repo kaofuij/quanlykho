@@ -208,11 +208,11 @@ partial class FrmSanPham
         header.Controls.Add(lblMoTa);
         grpThongTin.Text = "Thông tin sản phẩm · Thêm mới";
         grpThongTin.BackColor = Color.White;
-        grpThongTin.Padding = new Padding(14, 22, 10, 10);
+        grpThongTin.Padding = new Padding(14, 6, 10, 10);
         grpThongTin.Margin = new Padding(3, 0, 3, 10);
         grpBoLoc.Text = "Tìm kiếm và lọc";
         grpBoLoc.BackColor = Color.White;
-        grpBoLoc.Padding = new Padding(14, 22, 10, 10);
+        grpBoLoc.Padding = new Padding(14, 6, 10, 10);
         grpBoLoc.Margin = new Padding(3, 0, 3, 10);
         grpThongTin.Controls.Add(inputTable);
         inputTable.ColumnCount = 6;
@@ -404,6 +404,7 @@ partial class FrmSanPham
         colMa.HeaderText = "Mã";
         colMa.FillWeight = 55F;
         colMa.MinimumWidth = 55;
+        colMa.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colMa);
         var colTen = new DataGridViewTextBoxColumn();
         colTen.Name = "colTen";
@@ -411,6 +412,7 @@ partial class FrmSanPham
         colTen.HeaderText = "Tên sản phẩm";
         colTen.FillWeight = 185F;
         colTen.MinimumWidth = 55;
+        colTen.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colTen);
         var colDanhMuc = new DataGridViewTextBoxColumn();
         colDanhMuc.Name = "colDanhMuc";
@@ -418,6 +420,7 @@ partial class FrmSanPham
         colDanhMuc.HeaderText = "Danh mục";
         colDanhMuc.FillWeight = 105F;
         colDanhMuc.MinimumWidth = 55;
+        colDanhMuc.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colDanhMuc);
         var colDonVi = new DataGridViewTextBoxColumn();
         colDonVi.Name = "colDonVi";
@@ -425,6 +428,7 @@ partial class FrmSanPham
         colDonVi.HeaderText = "Đơn vị";
         colDonVi.FillWeight = 70F;
         colDonVi.MinimumWidth = 55;
+        colDonVi.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colDonVi);
         var colTon = new DataGridViewTextBoxColumn();
         colTon.Name = "colTon";
@@ -435,6 +439,7 @@ partial class FrmSanPham
         colTon.DefaultCellStyle.Format = "N0";
         colTon.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
         colTon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colTon.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colTon);
         var colGiaNhap = new DataGridViewTextBoxColumn();
         colGiaNhap.Name = "colGiaNhap";
@@ -445,6 +450,7 @@ partial class FrmSanPham
         colGiaNhap.DefaultCellStyle.Format = "N2";
         colGiaNhap.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
         colGiaNhap.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colGiaNhap.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colGiaNhap);
         var colGiaBan = new DataGridViewTextBoxColumn();
         colGiaBan.Name = "colGiaBan";
@@ -455,6 +461,7 @@ partial class FrmSanPham
         colGiaBan.DefaultCellStyle.Format = "N2";
         colGiaBan.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
         colGiaBan.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colGiaBan.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colGiaBan);
         var colTrangThai = new DataGridViewTextBoxColumn();
         colTrangThai.Name = "colTrangThai";
@@ -462,6 +469,7 @@ partial class FrmSanPham
         colTrangThai.HeaderText = "Trạng thái";
         colTrangThai.FillWeight = 135F;
         colTrangThai.MinimumWidth = 120;
+        colTrangThai.SortMode = DataGridViewColumnSortMode.NotSortable;
         dgvSanPham.Columns.Add(colTrangThai);
         lblTrangThai.Dock = DockStyle.Fill;
         lblTrangThai.TextAlign = ContentAlignment.MiddleLeft;

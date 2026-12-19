@@ -292,6 +292,7 @@ public partial class FrmSanPham : Form
         btnThem.Enabled = !isBusy && !selectedId.HasValue;
         btnSua.Enabled = !isBusy && selectedId.HasValue;
         btnXoa.Enabled = !isBusy && selectedId.HasValue;
+        btnSua.BackColor = btnSua.Enabled ? Color.FromArgb(29, 46, 65) : Color.FromArgb(231, 237, 243);
     }
 
     private void FormatCell(object? sender, DataGridViewCellFormattingEventArgs e)

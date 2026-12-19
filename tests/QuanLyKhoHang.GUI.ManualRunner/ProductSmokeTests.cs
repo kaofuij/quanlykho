@@ -18,6 +18,10 @@ internal static class ProductSmokeTests
         form.Size = new Size(1100, 700);
         await Task.Delay(50);
         Check(Get<Button>(form, "btnLamMoi").Right <= Get<FlowLayoutPanel>(form, "actions").ClientSize.Width, "Actions fit minimum window");
+        Check(Get<TextBox>(form, "txtTimKiem").Bottom <= Get<TableLayoutPanel>(form, "filterTable").ClientSize.Height,
+            "Search input is not clipped at minimum size");
+        Check(Get<Button>(form, "btnTimKiem").Bottom <= Get<TableLayoutPanel>(form, "filterTable").ClientSize.Height,
+            "Search button is not clipped at minimum size");
         Screenshot(form, Path.Combine(directory, "san-pham-small.png"));
         form.Size = originalSize;
         steps.Add("Initial list, read-only fields and empty editor");
