@@ -12,7 +12,8 @@ và [hợp đồng phương thức](../hop-dong-phuong-thuc.md) trước khi tri
 
 ## Yêu cầu
 
-1. Hoàn thiện hai Entity và navigation theo schema, gửi PR sớm cho TV1 chốt mapping.
+1. Tiếp nhận và rà soát hai Entity nhập đã có trong nền tảng; sử dụng đúng tên trường/navigation.
+   Nếu cần đổi schema, trao đổi TV1 để tạo migration mới, không tạo lại Entity.
 2. Tạo phiếu có ngày nhập, ghi chú và nhiều dòng sản phẩm.
 3. Chọn sản phẩm đang kinh doanh; nhập số lượng nguyên dương và đơn giá không âm.
 4. Thêm/xóa dòng trên phiếu đang lập; tính lại tổng tiền khi chi tiết thay đổi.
@@ -31,7 +32,7 @@ Mã phiếu chỉ đọc. Form chỉ gọi BUS, lấy danh sách sản phẩm qu
 
 ## Phụ thuộc và phối hợp
 
-- Chờ TV1 tích hợp Entity, cấu hình context, migration và cách khởi tạo DAO.
+- Cập nhật PR nền tảng sau khi ghép để nhận Entity, context/factory và migration của TV1.
 - Trong lúc chờ: làm Designer, xử lý danh sách dòng đang lập và kiểm tra đầu vào.
 - Không tự thêm context hoặc tạo migration. Đề xuất thay schema qua TV1.
 - Phối hợp TV3 thống nhất cơ chế cập nhật tồn an toàn khi nhập/xuất đồng thời.

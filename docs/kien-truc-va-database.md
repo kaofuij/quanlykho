@@ -1,7 +1,8 @@
 # Kiến trúc và thiết kế database
 
 Tài liệu thiết kế cho khung được duyệt ngày 19/12/2026. Chi tiết dưới đây là
-quy ước triển khai để nhóm cùng rà soát trước migration; chưa phải database đã tạo.
+quy ước triển khai của nhóm. Ngày 20/12/2026 đã bổ sung đầy đủ năm Entity,
+mapping và migration `InitialCreate`; mỗi máy áp dụng migration lên MySQL riêng.
 Tài liệu nguồn: [phân tích và phân công](Phan_cong_project_Quan_ly_kho_hang.md).
 
 ## 1. Bốn tầng
@@ -17,8 +18,10 @@ Luồng: `Form → BUS → DAO → AppDbContext → MySQL`. GUI không gọi DAO
 truy vấn database. `BaoCao` là DTO, không tạo DbSet/bảng cho DTO này.
 Chỉ có một định nghĩa `AppDbContext`; mỗi thao tác có vòng đời context phù hợp.
 
-Khung dùng project references đúng bảng trên. Các lớp đều rỗng; Form chỉ khởi
-tạo kích thước và tiêu đề. Chưa có truy vấn, xử lý lỗi nghiệp vụ hoặc transaction.
+Project references tuân theo bảng trên. Nền tảng DAL/Entity đã có mã;
+DAO/BUS/Form sản phẩm đã có mã; các chức năng nhập/xuất/thống kê vẫn là khung.
+Sản phẩm có thêm interface phục vụ inject/test và overload tìm kiếm kết hợp bộ lọc,
+giữ nguyên API trước đó. Xem hướng dẫn sản phẩm và hợp đồng phương thức.
 
 ## 2. Mô hình dữ liệu cần triển khai
 
@@ -43,8 +46,16 @@ khởi tạo rỗng, navigation bắt buộc được mapping đúng khóa ngo�
   cho phiếu đang lập, không tự phát sinh chức năng xóa/hủy phiếu đã lưu.
 - Không đặt unique theo tên sản phẩm; khóa định danh là mã tự tăng.
 
-TV1 duyệt mapping sau khi TV2/TV3 hoàn thành Entity thuộc phần mình. Thay đổi
-schema phải có cả nhóm thống nhất và migration do TV1 quản lý.
+Theo phạm vi được bổ sung ngày 20/12/2026, TV1 khai báo bốn Entity nhập/xuất
+dùng chung theo schema này để hoàn thành nền tảng. DAO/BUS/Form nhập và xuất vẫn
+do TV2/TV3 phụ trách. Thay đổi schema tiếp theo phải được thống nhất và tạo
+migration mới qua TV1, không chỉnh lại migration đã được các máy áp dụng.
+
+Tất cả bốn khóa ngoại từ chi tiết tới phiếu/sản phẩm dùng `RESTRICT`, không tự
+xóa lịch sử theo đối tượng cha. Database có CHECK ngăn tồn/giá âm và lượng chi
+tiết không dương. Việc phiếu phải có chi tiết, kiểm tra trạng thái sản phẩm,
+chống xuất vượt tồn và cập nhật tồn trong transaction vẫn thuộc BUS/DAO;
+không có trigger hoặc cơ chế tự tăng/giảm tồn khi chỉ thêm Entity chi tiết.
 
 ## 3. Quy tắc nghiệp vụ
 

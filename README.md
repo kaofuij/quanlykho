@@ -4,9 +4,11 @@ Khung đồ án C# Windows Forms theo kiến trúc bốn tầng, chia công vi�
 thành viên. Mục tiêu của lần khởi tạo này là giúp cả nhóm clone về và bắt đầu
 đúng phần được giao.
 
-**Trạng thái:** có solution, project references và các Form/lớp rỗng. Chưa có
-CRUD, nghiệp vụ nhập/xuất, báo cáo, kết nối MySQL, package EF Core hoặc migration.
-Chạy GUI trên Windows sẽ mở `FrmMain` rỗng; chưa có menu điều hướng.
+**Trạng thái:** nền tảng MySQL và chức năng sản phẩm đã được triển khai: CRUD,
+tìm kiếm/lọc, xóa hoặc ngừng kinh doanh theo lịch sử, bảo vệ tồn khi cập nhật.
+Các chức năng nhập/xuất/thống kê và menu `FrmMain` còn thuộc thành viên 2, 3, 4.
+Thành viên 1 chạy `QuanLyKhoHang.GUI.ManualRunner` để dùng Form sản phẩm độc lập:
+[xem hướng dẫn chạy sản phẩm](docs/huong-dan-san-pham.md).
 
 ## Bắt đầu
 
@@ -21,7 +23,8 @@ Chạy GUI trên Windows sẽ mở `FrmMain` rỗng; chưa có menu điều hư�
    dotnet build QuanLyKhoHang.sln --no-restore
    ```
 
-3. Mở `QuanLyKhoHang.sln`, đặt `QuanLyKhoHang.GUI` làm Startup Project.
+3. Mở `QuanLyKhoHang.sln`; TV1 chọn `QuanLyKhoHang.GUI.ManualRunner` làm Startup
+   Project và cấu hình MySQL/migration theo hướng dẫn sản phẩm. GUI mặc định vẫn mở `FrmMain` của TV4.
 4. Đọc file phân công của mình rồi tạo nhánh theo [quy trình Git](docs/quy-trinh-git.md).
 
 Hướng dẫn đầy đủ và giới hạn trên macOS/Linux:
@@ -35,13 +38,17 @@ src/
 ├── QuanLyKhoHang.GUI/          # Windows Forms; chỉ gọi BUS
 │   ├── Forms/                 # FrmMain + 4 Form chức năng, kèm Designer
 │   ├── Program.cs
-│   └── App.config             # Khung cấu hình, chưa có mã nạp cấu hình
-├── QuanLyKhoHang.BUS/          # Kiểm tra đầu vào và nghiệp vụ
-├── QuanLyKhoHang.DAL/          # DAO, AppDbContext, Migrations
+│   └── App.config             # Không dùng để nạp connection string
+├── QuanLyKhoHang.BUS/          # Nghiệp vụ sản phẩm; phần còn lại là khung
+├── QuanLyKhoHang.DAL/          # Context/factory, mapping, migration và SanPhamDAO
 └── QuanLyKhoHang.Entity/       # Năm Entity + DTO BaoCao
+tests/QuanLyKhoHang.DAL.Tests/  # Test cấu hình, nghiệp vụ và tích hợp MySQL
+tests/QuanLyKhoHang.GUI.ManualRunner/ # Chạy FrmSanPham; smoke test riêng trên Windows
+.config/dotnet-tools.json       # Pin phiên bản dotnet-ef
 docs/
 ├── Phan_cong_project_Quan_ly_kho_hang.md  # Tài liệu gốc, giữ nguyên nội dung
 ├── huong-dan-cai-dat.md
+├── huong-dan-san-pham.md
 ├── kien-truc-va-database.md
 ├── hop-dong-phuong-thuc.md
 ├── quy-trinh-git.md
@@ -66,10 +73,10 @@ danh sách thành viên thực tế.
 
 1. Cả nhóm duyệt [kiến trúc/database](docs/kien-truc-va-database.md) và
    [hợp đồng phương thức](docs/hop-dong-phuong-thuc.md).
-2. Mỗi người bổ sung Entity thuộc phần mình; TV1 rà soát mapping, thiết lập EF
-   Core/MySQL và tạo migration đầu tiên sau khi các Entity đã ghép vào `main`.
-3. Trong lúc chờ dữ liệu, các thành viên làm giao diện và kiểm tra đầu vào
-   trên nhánh riêng. Dữ liệu minh họa phải được ghi rõ và thay bằng DAL trước bàn giao.
+2. Nền tảng đã khai báo cả năm Entity theo schema thống nhất. TV2/TV3 nhận các
+   Entity này để triển khai nghiệp vụ; không tạo lại Entity hoặc migration riêng.
+3. Các thành viên làm giao diện, BUS và DAO trên nhánh riêng, sử dụng context/factory
+   dùng chung. Cấu hình MySQL và áp dụng migration theo hướng dẫn cài đặt.
 4. Cập nhật nền tảng từ `main`, hoàn thành chức năng và tạo Pull Request.
 5. TV4 tích hợp điều hướng; cả nhóm chạy [kịch bản kiểm thử](docs/kiem-thu-tich-hop.md).
 
