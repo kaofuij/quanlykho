@@ -5,6 +5,7 @@ namespace QuanLyKhoHang.BUS;
 public interface ISanPhamBUS
 {
     List<SanPham> GetAll();
+    Task<List<SanPham>> LayDangKinhDoanhAsync();
     SanPham? GetById(int maSP);
     int ThemSanPham(SanPham sp);
     void SuaSanPham(SanPham sp);

@@ -7,6 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="QuanLyKhoHang.GUI.ManualRunner" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+    <Compile Update="Forms/FrmNhapKho.cs" SubType="Form" />
+    <Compile Update="Forms/FrmNhapKho.Designer.cs" DependentUpon="FrmNhapKho.cs" />
+    <EmbeddedResource Update="Forms/FrmNhapKho.resx" DependentUpon="FrmNhapKho.cs" />
     <ProjectReference Include="../QuanLyKhoHang.BUS/QuanLyKhoHang.BUS.csproj" />
     <ProjectReference Include="../QuanLyKhoHang.Entity/QuanLyKhoHang.Entity.csproj" />
   </ItemGroup>

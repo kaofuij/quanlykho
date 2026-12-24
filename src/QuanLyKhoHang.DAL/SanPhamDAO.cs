@@ -21,6 +21,14 @@ public sealed class SanPhamDAO : ISanPhamDAO
 
     public List<SanPham> GetAll() => Search(string.Empty, null, null);
 
+    // Chỉ tải sản phẩm còn kinh doanh cho danh sách chọn khi lập phiếu.
+    public async Task<List<SanPham>> GetActiveAsync()
+    {
+        await using var db = createContext();
+        return await db.SanPhams.AsNoTracking().Where(sp => sp.TrangThai)
+            .OrderBy(sp => sp.TenSanPham).ThenBy(sp => sp.MaSanPham).ToListAsync();
+    }
+
     public SanPham? GetById(int maSP)
     {
         ValidateId(maSP);

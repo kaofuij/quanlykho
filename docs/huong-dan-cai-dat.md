@@ -35,7 +35,7 @@ sau đó nhấn F5. Hoặc chạy từ thư mục gốc trên Windows:
 dotnet run --project src/QuanLyKhoHang.GUI
 ```
 
-Kết quả ở giai đoạn khung: cửa sổ chính rỗng. Chưa có menu hoặc kết nối database.
+Từ màn hình chính, chọn Sản phẩm hoặc [Nhập kho](huong-dan-nhap-kho.md) sau khi cấu hình MySQL ở mục 4.
 Các Form chức năng đã có cặp `.cs` và `.Designer.cs` để mở bằng Form Designer.
 Thêm control bằng Designer; viết sự kiện/nghiệp vụ gọi BUS trong file `.cs`.
 
@@ -114,7 +114,7 @@ Các thao tác giữ nhiều dòng sản phẩm cần thống nhất khóa theo 
 Chỉ thêm chi tiết vào DbSet không tự cập nhật tồn hoặc kiểm tra xuất vượt tồn.
 
 BUS/DAO/Form sản phẩm đã được triển khai; xem [hướng dẫn chạy sản phẩm](huong-dan-san-pham.md).
-GUI mặc định vẫn mở `FrmMain` rỗng của TV4; dùng ManualRunner để mở sản phẩm độc lập.
+GUI mặc định mở `FrmMain` với hai nút Sản phẩm và Nhập kho. Dùng ManualRunner để mở sản phẩm độc lập.
 Không cần MySQL để build hoặc mở Form khung; cần MySQL khi chạy truy vấn/migration.
 
 ### Kiểm thử nền tảng
