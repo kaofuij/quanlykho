@@ -11,6 +11,9 @@
     <Compile Update="Forms/FrmNhapKho.cs" SubType="Form" />
     <Compile Update="Forms/FrmNhapKho.Designer.cs" DependentUpon="FrmNhapKho.cs" />
     <EmbeddedResource Update="Forms/FrmNhapKho.resx" DependentUpon="FrmNhapKho.cs" />
+    <Compile Update="Forms/FrmXuatKho.cs" SubType="Form" />
+    <Compile Update="Forms/FrmXuatKho.Designer.cs" DependentUpon="FrmXuatKho.cs" />
+    <EmbeddedResource Update="Forms/FrmXuatKho.resx" DependentUpon="FrmXuatKho.cs" />
     <ProjectReference Include="../QuanLyKhoHang.BUS/QuanLyKhoHang.BUS.csproj" />
     <ProjectReference Include="../QuanLyKhoHang.Entity/QuanLyKhoHang.Entity.csproj" />
   </ItemGroup>
