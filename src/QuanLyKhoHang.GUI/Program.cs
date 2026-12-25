@@ -17,6 +17,7 @@ internal static class Program
         // Mỗi lần mở tạo một Form mới. DI tự truyền BUS vào constructor của Form.
         Application.Run(new FrmMain(
             () => ActivatorUtilities.CreateInstance<FrmSanPham>(provider),
-            () => ActivatorUtilities.CreateInstance<FrmNhapKho>(provider)));
+            () => ActivatorUtilities.CreateInstance<FrmNhapKho>(provider),
+            () => ActivatorUtilities.CreateInstance<FrmXuatKho>(provider)));
     }
 }

@@ -29,6 +29,7 @@ public sealed class MySqlDatabaseFixture : IAsyncLifetime
     public AppDbContext CreateContext() => factory.CreateDbContext();
     public SanPhamDAO CreateProductDao() => new(factory);
     public NhapKhoDAO CreateReceiptDao() => new(factory);
+    public XuatKhoDAO CreateExportDao() => new(factory);
 
     public async Task InitializeAsync()
     {

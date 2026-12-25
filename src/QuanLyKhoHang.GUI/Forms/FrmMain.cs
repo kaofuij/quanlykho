@@ -4,6 +4,7 @@ public partial class FrmMain : Form
 {
     private readonly Func<FrmSanPham> taoFormSanPham = null!;
     private readonly Func<FrmNhapKho> taoFormNhapKho = null!;
+    private readonly Func<FrmXuatKho>? taoFormXuatKho;
 
     public FrmMain()
     {
@@ -16,6 +17,12 @@ public partial class FrmMain : Form
         this.taoFormNhapKho = taoFormNhapKho;
     }
 
+    public FrmMain(Func<FrmSanPham> taoFormSanPham, Func<FrmNhapKho> taoFormNhapKho, Func<FrmXuatKho> taoFormXuatKho)
+        : this(taoFormSanPham, taoFormNhapKho)
+    {
+        this.taoFormXuatKho = taoFormXuatKho;
+    }
+
     private void btnSanPham_Click(object? sender, EventArgs e)
     {
         MoForm(taoFormSanPham);
@@ -24,6 +31,14 @@ public partial class FrmMain : Form
     private void btnNhapKho_Click(object? sender, EventArgs e)
     {
         MoForm(taoFormNhapKho);
+    }
+
+    private void btnXuatKho_Click(object? sender, EventArgs e)
+    {
+        if (taoFormXuatKho != null)
+        {
+            MoForm(taoFormXuatKho);
+        }
     }
 
     private void MoForm(Func<Form> taoForm)
