@@ -19,6 +19,7 @@ internal sealed class InMemoryProductDao : ISanPhamDAO
     public bool FailRefreshAfterNextWrite { get; set; }
     public int WriteCount { get; private set; }
     public List<SanPham> GetAll() => Search("", null, null);
+    public Task<List<SanPham>> GetActiveAsync() => Task.FromResult(Filter(null, true));
     public SanPham? GetById(int id) { lock (gate) return products.Where(p => p.MaSanPham == id).Select(Copy).SingleOrDefault(); }
     public int Insert(SanPham sp)
     {

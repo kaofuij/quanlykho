@@ -23,6 +23,9 @@ public sealed class FoundationIntegrationTests : IClassFixture<MySqlDatabaseFixt
 
         await context.Database.OpenConnectionAsync();
         await using var command = context.Database.GetDbConnection().CreateCommand();
+        // MySQL trên Windows có thể lưu tên bảng bằng chữ thường, kể cả tên viết hoa trong migration.
+        command.CommandText = "SELECT @@lower_case_table_names";
+        bool luuChuThuong = Convert.ToInt32(await command.ExecuteScalarAsync()) == 1;
         command.CommandText = """
             SELECT TABLE_NAME FROM information_schema.TABLES
             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
@@ -36,7 +39,10 @@ public sealed class FoundationIntegrationTests : IClassFixture<MySqlDatabaseFixt
             names.Add(reader.GetString(0));
         }
 
-        Assert.Equal(["ChiTietNhap", "ChiTietXuat", "NhapKho", "SanPham", "XuatKho"], names);
+        string[] expected = ["ChiTietNhap", "ChiTietXuat", "NhapKho", "SanPham", "XuatKho"];
+        if (luuChuThuong)
+            expected = expected.Select(name => name.ToLowerInvariant()).ToArray();
+        Assert.Equal(expected, names);
     }
 
     [Fact]

@@ -16,9 +16,37 @@ partial class FrmMain
         base.Dispose(disposing);
     }
 
+    private Button btnSanPham = null!;
+    private Button btnNhapKho = null!;
+    private Button btnXuatKho = null!;
+
     private void InitializeComponent()
     {
+        btnSanPham = new Button();
+        btnNhapKho = new Button();
+        btnXuatKho = new Button();
         SuspendLayout();
+        btnSanPham.Location = new Point(24, 24);
+        btnSanPham.Name = "btnSanPham";
+        btnSanPham.Size = new Size(180, 48);
+        btnSanPham.TabIndex = 0;
+        btnSanPham.Text = "Sản phẩm";
+        btnSanPham.Click += btnSanPham_Click;
+        btnNhapKho.Location = new Point(220, 24);
+        btnNhapKho.Name = "btnNhapKho";
+        btnNhapKho.Size = new Size(180, 48);
+        btnNhapKho.TabIndex = 1;
+        btnNhapKho.Text = "Nhập kho";
+        btnNhapKho.Click += btnNhapKho_Click;
+        btnXuatKho.Location = new Point(416, 24);
+        btnXuatKho.Name = "btnXuatKho";
+        btnXuatKho.Size = new Size(180, 48);
+        btnXuatKho.TabIndex = 2;
+        btnXuatKho.Text = "Xuất kho";
+        btnXuatKho.Click += btnXuatKho_Click;
+        Controls.Add(btnSanPham);
+        Controls.Add(btnNhapKho);
+        Controls.Add(btnXuatKho);
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1000, 650);

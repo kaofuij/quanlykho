@@ -6,7 +6,8 @@ thành viên. Mục tiêu của lần khởi tạo này là giúp cả nhóm clo
 
 **Trạng thái:** nền tảng MySQL và chức năng sản phẩm đã được triển khai: CRUD,
 tìm kiếm/lọc, xóa hoặc ngừng kinh doanh theo lịch sử, bảo vệ tồn khi cập nhật.
-Các chức năng nhập/xuất/thống kê và menu `FrmMain` còn thuộc thành viên 2, 3, 4.
+Từ `FrmMain` có thể mở Sản phẩm và [Nhập kho](docs/huong-dan-nhap-kho.md).
+Xuất kho và thống kê vẫn đang chờ tích hợp.
 Thành viên 1 chạy `QuanLyKhoHang.GUI.ManualRunner` để dùng Form sản phẩm độc lập:
 [xem hướng dẫn chạy sản phẩm](docs/huong-dan-san-pham.md).
 
@@ -39,8 +40,8 @@ src/
 │   ├── Forms/                 # FrmMain + 4 Form chức năng, kèm Designer
 │   ├── Program.cs
 │   └── App.config             # Không dùng để nạp connection string
-├── QuanLyKhoHang.BUS/          # Nghiệp vụ sản phẩm; phần còn lại là khung
-├── QuanLyKhoHang.DAL/          # Context/factory, mapping, migration và SanPhamDAO
+├── QuanLyKhoHang.BUS/          # Nghiệp vụ sản phẩm, nhập kho và đăng ký DI
+├── QuanLyKhoHang.DAL/          # Context/factory, mapping, migration và các DAO
 └── QuanLyKhoHang.Entity/       # Năm Entity + DTO BaoCao
 tests/QuanLyKhoHang.DAL.Tests/  # Test cấu hình, nghiệp vụ và tích hợp MySQL
 tests/QuanLyKhoHang.GUI.ManualRunner/ # Chạy FrmSanPham; smoke test riêng trên Windows
