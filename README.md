@@ -6,8 +6,7 @@ thành viên. Mục tiêu của lần khởi tạo này là giúp cả nhóm clo
 
 **Trạng thái:** nền tảng MySQL và chức năng sản phẩm đã được triển khai: CRUD,
 tìm kiếm/lọc, xóa hoặc ngừng kinh doanh theo lịch sử, bảo vệ tồn khi cập nhật.
-Từ `FrmMain` có thể mở Sản phẩm và [Nhập kho](docs/huong-dan-nhap-kho.md).
-Xuất kho và thống kê vẫn đang chờ tích hợp.
+Từ `FrmMain`, menu bên trái mở Sản phẩm, [Nhập kho](docs/huong-dan-nhap-kho.md), Xuất kho và Thống kê trong cùng cửa sổ.
 Thành viên 1 chạy `QuanLyKhoHang.GUI.ManualRunner` để dùng Form sản phẩm độc lập:
 [xem hướng dẫn chạy sản phẩm](docs/huong-dan-san-pham.md).
 
@@ -24,8 +23,8 @@ Thành viên 1 chạy `QuanLyKhoHang.GUI.ManualRunner` để dùng Form sản ph
    dotnet build QuanLyKhoHang.sln --no-restore
    ```
 
-3. Mở `QuanLyKhoHang.sln`; TV1 chọn `QuanLyKhoHang.GUI.ManualRunner` làm Startup
-   Project và cấu hình MySQL/migration theo hướng dẫn sản phẩm. GUI mặc định vẫn mở `FrmMain` của TV4.
+3. Mở `QuanLyKhoHang.sln`, chọn `QuanLyKhoHang.GUI` làm Startup Project và cấu hình
+   MySQL/migration theo hướng dẫn cài đặt. Menu mặc định mở Sản phẩm.
 4. Đọc file phân công của mình rồi tạo nhánh theo [quy trình Git](docs/quy-trinh-git.md).
 
 Hướng dẫn đầy đủ và giới hạn trên macOS/Linux:
