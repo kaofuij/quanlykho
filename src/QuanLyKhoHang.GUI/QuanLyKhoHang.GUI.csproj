@@ -8,6 +8,9 @@
   <ItemGroup>
     <InternalsVisibleTo Include="QuanLyKhoHang.GUI.ManualRunner" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
+    <Compile Update="Forms/FrmMain.cs" SubType="Form" />
+    <Compile Update="Forms/FrmSanPham.cs" SubType="Form" />
+    <Compile Update="Forms/FrmThongKe.cs" SubType="Form" />
     <Compile Update="Forms/FrmNhapKho.cs" SubType="Form" />
     <Compile Update="Forms/FrmNhapKho.Designer.cs" DependentUpon="FrmNhapKho.cs" />
     <EmbeddedResource Update="Forms/FrmNhapKho.resx" DependentUpon="FrmNhapKho.cs" />
