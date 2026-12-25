@@ -25,6 +25,12 @@ public partial class FrmThongKe : Form
         DangKySuKien();
     }
 
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (isLoading) e.Cancel = true;
+        base.OnFormClosing(e);
+    }
+
     private void KhoiTaoMacDinh()
     {
         var homNay = DateTime.Today;
@@ -87,7 +93,7 @@ public partial class FrmThongKe : Form
 
     private void DangKySuKien()
     {
-        Shown += async (_, _) =>
+        Load += async (_, _) =>
         {
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && !DesignMode)
             {

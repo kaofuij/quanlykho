@@ -128,7 +128,7 @@ partial class FrmSanPham
         root.RowCount = 5;
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 86F));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 238F));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 94F));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 118F));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
         root.Size = new Size(1240, 780);
@@ -177,7 +177,7 @@ partial class FrmSanPham
         grpThongTin.Location = new Point(23, 106);
         grpThongTin.Margin = new Padding(3, 0, 3, 10);
         grpThongTin.Name = "grpThongTin";
-        grpThongTin.Padding = new Padding(14, 6, 10, 10);
+        grpThongTin.Padding = new Padding(14, 4, 10, 6);
         grpThongTin.Size = new Size(1194, 228);
         grpThongTin.TabIndex = 1;
         grpThongTin.TabStop = false;
@@ -493,7 +493,7 @@ partial class FrmSanPham
         grpBoLoc.Location = new Point(23, 344);
         grpBoLoc.Margin = new Padding(3, 0, 3, 10);
         grpBoLoc.Name = "grpBoLoc";
-        grpBoLoc.Padding = new Padding(14, 6, 10, 10);
+        grpBoLoc.Padding = new Padding(14, 4, 10, 6);
         grpBoLoc.Size = new Size(1194, 84);
         grpBoLoc.TabIndex = 2;
         grpBoLoc.TabStop = false;
@@ -518,7 +518,7 @@ partial class FrmSanPham
         filterTable.Name = "filterTable";
         filterTable.RowCount = 2;
         filterTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-        filterTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+        filterTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         filterTable.Size = new Size(1170, 46);
         filterTable.TabIndex = 0;
         // 

@@ -23,7 +23,7 @@ public partial class FrmSanPham : Form
         this.dialogs = dialogs ?? new ProductDialogs();
         InitializeComponent();
         ClearEditor();
-        Shown += async (_, _) =>
+        Load += async (_, _) =>
         {
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && !DesignMode)
                 await RunOperationAsync(() => RefreshDataAsync(resetFilters: true));

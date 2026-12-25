@@ -2,7 +2,7 @@ name: San pham Windows
 
 on:
   push:
-    branches: [feature/san-pham, main]
+    branches: [feature/san-pham, feature/menu-dieu-huong, main]
     paths:
       - 'src/**'
       - 'tests/**'
