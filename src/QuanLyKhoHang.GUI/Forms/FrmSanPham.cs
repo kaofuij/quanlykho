@@ -50,6 +50,13 @@ public partial class FrmSanPham : Form
         };
     }
 
+    internal void PrepareForNavigationHost()
+    {
+        header.Visible = false;
+        root.RowStyles[0].Height = 0;
+        MinimumSize = new Size(780, 540);
+    }
+
     private async Task RefreshDataAsync(int? selectId = null, bool resetFilters = false)
     {
         var products = await Task.Run(bus.GetAll);

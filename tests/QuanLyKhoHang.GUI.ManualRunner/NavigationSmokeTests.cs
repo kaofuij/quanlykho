@@ -41,10 +41,11 @@ internal static class NavigationSmokeTests
         while (first.IsBusy) { if (DateTime.UtcNow > deadline) throw new TimeoutException("Product loading"); await Task.Delay(20); }
         Check(first.Visible && !first.TopLevel && first.Parent == host, "Default product embedded");
         var grid = (DataGridView)first.Controls.Find("dgvSanPham", true).Single();
-        Check(grid.Rows.Count == 3, "Embedded product loads data");
+        Check(grid.Rows.Count == 3 && grid.Columns.Count == 8 && grid.Columns.Contains("colTrangThai"), "Embedded product loads formatted business columns");
         main.WindowState = FormWindowState.Normal;
         main.Size = new Size(1250, 760);
         await Task.Delay(50);
+        Check(!host.HorizontalScroll.Visible, "Product fits navigation content without horizontal scrolling");
         Screenshot(main, Path.Combine(directory, "main-navigation.png"));
         for (var index = 1; index < 4; index++)
         {

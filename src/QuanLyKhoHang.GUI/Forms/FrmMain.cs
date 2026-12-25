@@ -64,7 +64,8 @@ public partial class FrmMain : Form
         {
             next = create();
             if (!CloseActivePage()) { next.Dispose(); return; }
-            activeMinimum = new Size(Math.Max(next.MinimumSize.Width, index == 3 ? next.ClientSize.Width : 880),
+            if (next is FrmSanPham products) products.PrepareForNavigationHost();
+            activeMinimum = new Size(Math.Max(next.MinimumSize.Width, index == 3 ? next.ClientSize.Width : 780),
                 Math.Max(next.MinimumSize.Height, index == 3 ? next.ClientSize.Height : 540));
             next.TopLevel = false;
             next.FormBorderStyle = FormBorderStyle.None;

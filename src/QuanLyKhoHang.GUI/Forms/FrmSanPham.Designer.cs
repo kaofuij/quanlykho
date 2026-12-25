@@ -124,11 +124,11 @@ partial class FrmSanPham
         root.Dock = DockStyle.Fill;
         root.Location = new Point(0, 0);
         root.Name = "root";
-        root.Padding = new Padding(20);
+        root.Padding = new Padding(12);
         root.RowCount = 5;
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 86F));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 238F));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 118F));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 264F));
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 110F));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
         root.Size = new Size(1240, 780);
@@ -185,34 +185,33 @@ partial class FrmSanPham
         // 
         // inputTable
         // 
-        inputTable.ColumnCount = 6;
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 106F));
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 108F));
-        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
+        inputTable.ColumnCount = 4;
+        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112F));
+        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 116F));
+        inputTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         inputTable.Controls.Add(lblMa, 0, 0);
         inputTable.Controls.Add(lblTen, 2, 0);
         inputTable.Controls.Add(lblDanhMuc, 0, 1);
         inputTable.Controls.Add(lblDonVi, 2, 1);
-        inputTable.Controls.Add(lblTon, 4, 1);
+        inputTable.Controls.Add(lblTon, 0, 3);
         inputTable.Controls.Add(lblGiaNhap, 0, 2);
         inputTable.Controls.Add(lblGiaBan, 2, 2);
         inputTable.Controls.Add(txtMaSP, 1, 0);
         inputTable.Controls.Add(txtTenSP, 3, 0);
         inputTable.Controls.Add(cboDanhMuc, 1, 1);
         inputTable.Controls.Add(cboDonViTinh, 3, 1);
-        inputTable.Controls.Add(txtTonKho, 5, 1);
+        inputTable.Controls.Add(txtTonKho, 1, 3);
         inputTable.Controls.Add(txtGiaNhap, 1, 2);
         inputTable.Controls.Add(txtGiaBan, 3, 2);
-        inputTable.Controls.Add(chkTrangThai, 4, 2);
-        inputTable.Controls.Add(lblGoiY, 0, 3);
-        inputTable.Controls.Add(actions, 0, 4);
+        inputTable.Controls.Add(chkTrangThai, 2, 3);
+        inputTable.Controls.Add(lblGoiY, 0, 4);
+        inputTable.Controls.Add(actions, 0, 5);
         inputTable.Dock = DockStyle.Fill;
         inputTable.Location = new Point(14, 28);
         inputTable.Name = "inputTable";
-        inputTable.RowCount = 5;
+        inputTable.RowCount = 6;
+        inputTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         inputTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         inputTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         inputTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
@@ -306,7 +305,6 @@ partial class FrmSanPham
         // txtTenSP
         // 
         txtTenSP.AccessibleName = "Tên sản phẩm";
-        inputTable.SetColumnSpan(txtTenSP, 3);
         txtTenSP.Dock = DockStyle.Fill;
         txtTenSP.Location = new Point(497, 4);
         txtTenSP.Margin = new Padding(4, 4, 14, 4);
@@ -388,7 +386,7 @@ partial class FrmSanPham
         // 
         // lblGoiY
         // 
-        inputTable.SetColumnSpan(lblGoiY, 6);
+        inputTable.SetColumnSpan(lblGoiY, 4);
         lblGoiY.Dock = DockStyle.Fill;
         lblGoiY.Font = new Font("Segoe UI", 8.5F);
         lblGoiY.ForeColor = Color.FromArgb(102, 115, 131);
@@ -401,7 +399,7 @@ partial class FrmSanPham
         // 
         // actions
         // 
-        inputTable.SetColumnSpan(actions, 6);
+        inputTable.SetColumnSpan(actions, 4);
         actions.Controls.Add(btnMoi);
         actions.Controls.Add(btnThem);
         actions.Controls.Add(btnSua);
@@ -438,7 +436,7 @@ partial class FrmSanPham
         btnThem.Location = new Point(114, 0);
         btnThem.Margin = new Padding(0, 0, 8, 0);
         btnThem.Name = "btnThem";
-        btnThem.Size = new Size(136, 34);
+        btnThem.Size = new Size(130, 34);
         btnThem.TabIndex = 9;
         btnThem.Text = "Thêm sản phẩm";
         btnThem.UseVisualStyleBackColor = false;
@@ -466,7 +464,7 @@ partial class FrmSanPham
         btnXoa.Location = new Point(392, 0);
         btnXoa.Margin = new Padding(0, 0, 8, 0);
         btnXoa.Name = "btnXoa";
-        btnXoa.Size = new Size(192, 34);
+        btnXoa.Size = new Size(178, 34);
         btnXoa.TabIndex = 11;
         btnXoa.Text = "Xóa / ngừng kinh doanh";
         btnXoa.UseVisualStyleBackColor = false;
@@ -619,6 +617,7 @@ partial class FrmSanPham
         dgvSanPham.AllowUserToDeleteRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
         dgvSanPham.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+        dgvSanPham.AutoGenerateColumns = false;
         dgvSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvSanPham.BackgroundColor = Color.White;
         dgvSanPham.BorderStyle = BorderStyle.None;
@@ -652,6 +651,79 @@ partial class FrmSanPham
         dgvSanPham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvSanPham.Size = new Size(1194, 288);
         dgvSanPham.TabIndex = 17;
+        var colMa = new DataGridViewTextBoxColumn();
+        colMa.Name = "colMa";
+        colMa.DataPropertyName = "MaSanPham";
+        colMa.HeaderText = "Mã";
+        colMa.FillWeight = 55F;
+        colMa.MinimumWidth = 55;
+        colMa.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colMa);
+        var colTen = new DataGridViewTextBoxColumn();
+        colTen.Name = "colTen";
+        colTen.DataPropertyName = "TenSanPham";
+        colTen.HeaderText = "Tên sản phẩm";
+        colTen.FillWeight = 185F;
+        colTen.MinimumWidth = 55;
+        colTen.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colTen);
+        var colDanhMuc = new DataGridViewTextBoxColumn();
+        colDanhMuc.Name = "colDanhMuc";
+        colDanhMuc.DataPropertyName = "DanhMuc";
+        colDanhMuc.HeaderText = "Danh mục";
+        colDanhMuc.FillWeight = 105F;
+        colDanhMuc.MinimumWidth = 55;
+        colDanhMuc.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colDanhMuc);
+        var colDonVi = new DataGridViewTextBoxColumn();
+        colDonVi.Name = "colDonVi";
+        colDonVi.DataPropertyName = "DonViTinh";
+        colDonVi.HeaderText = "Đơn vị";
+        colDonVi.FillWeight = 70F;
+        colDonVi.MinimumWidth = 55;
+        colDonVi.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colDonVi);
+        var colTon = new DataGridViewTextBoxColumn();
+        colTon.Name = "colTon";
+        colTon.DataPropertyName = "SoLuongTon";
+        colTon.HeaderText = "Tồn kho";
+        colTon.FillWeight = 70F;
+        colTon.MinimumWidth = 55;
+        colTon.DefaultCellStyle.Format = "N0";
+        colTon.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+        colTon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colTon.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colTon);
+        var colGiaNhap = new DataGridViewTextBoxColumn();
+        colGiaNhap.Name = "colGiaNhap";
+        colGiaNhap.DataPropertyName = "GiaNhap";
+        colGiaNhap.HeaderText = "Giá nhập";
+        colGiaNhap.FillWeight = 105F;
+        colGiaNhap.MinimumWidth = 55;
+        colGiaNhap.DefaultCellStyle.Format = "N2";
+        colGiaNhap.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+        colGiaNhap.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colGiaNhap.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colGiaNhap);
+        var colGiaBan = new DataGridViewTextBoxColumn();
+        colGiaBan.Name = "colGiaBan";
+        colGiaBan.DataPropertyName = "GiaBan";
+        colGiaBan.HeaderText = "Giá bán";
+        colGiaBan.FillWeight = 105F;
+        colGiaBan.MinimumWidth = 55;
+        colGiaBan.DefaultCellStyle.Format = "N2";
+        colGiaBan.DefaultCellStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+        colGiaBan.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+        colGiaBan.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colGiaBan);
+        var colTrangThai = new DataGridViewTextBoxColumn();
+        colTrangThai.Name = "colTrangThai";
+        colTrangThai.DataPropertyName = "TrangThai";
+        colTrangThai.HeaderText = "Trạng thái";
+        colTrangThai.FillWeight = 135F;
+        colTrangThai.MinimumWidth = 120;
+        colTrangThai.SortMode = DataGridViewColumnSortMode.NotSortable;
+        dgvSanPham.Columns.Add(colTrangThai);
         // 
         // lblTrangThai
         // 
@@ -672,14 +744,14 @@ partial class FrmSanPham
         // 
         // FrmSanPham
         // 
-        AutoScaleDimensions = new SizeF(9F, 21F);
+        AutoScaleDimensions = new SizeF(7F, 17F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(242, 245, 248);
         ClientSize = new Size(1240, 780);
         Controls.Add(root);
         Font = new Font("Segoe UI", 9.5F);
         ForeColor = Color.FromArgb(38, 55, 73);
-        MinimumSize = new Size(1100, 700);
+        MinimumSize = new Size(820, 700);
         Name = "FrmSanPham";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Quản lý kho · Sản phẩm";
