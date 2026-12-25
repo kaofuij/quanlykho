@@ -30,8 +30,14 @@ internal static class NavigationSmokeTests
             () => (FrmXuatKho)Create(2), () => (FrmThongKe)Create(3));
         main.Show();
         var host = (Panel)main.Controls.Find("contentHost", true).Single();
-        var first = (FrmSanPham)host.Controls.OfType<Form>().Single();
         var deadline = DateTime.UtcNow.AddSeconds(10);
+        // Form.Shown được WinForms đưa vào message queue sau Show().
+        while (host.Controls.OfType<Form>().Any() == false)
+        {
+            if (DateTime.UtcNow > deadline) throw new TimeoutException("Default navigation page did not open");
+            await Task.Delay(20);
+        }
+        var first = (FrmSanPham)host.Controls.OfType<Form>().Single();
         while (first.IsBusy) { if (DateTime.UtcNow > deadline) throw new TimeoutException("Product loading"); await Task.Delay(20); }
         Check(first.Visible && !first.TopLevel && first.Parent == host, "Default product embedded");
         var grid = (DataGridView)first.Controls.Find("dgvSanPham", true).Single();
@@ -39,11 +45,7 @@ internal static class NavigationSmokeTests
         main.WindowState = FormWindowState.Normal;
         main.Size = new Size(1250, 760);
         await Task.Delay(50);
-        using (var bitmap = new Bitmap(main.Width, main.Height))
-        {
-            main.DrawToBitmap(bitmap, new Rectangle(Point.Empty, main.Size));
-            bitmap.Save(Path.Combine(directory, "main-navigation.png"), ImageFormat.Png);
-        }
+        Screenshot(main, Path.Combine(directory, "main-navigation.png"));
         for (var index = 1; index < 4; index++)
         {
             var previous = host.Controls.OfType<Form>().Single();
@@ -62,6 +64,7 @@ internal static class NavigationSmokeTests
                 Check(((DataGridView)current.Controls.Find("dgvThongKeXuat", true).Single()).Rows.Count == 1,
                     "Export report loaded");
             }
+            Screenshot(main, Path.Combine(directory, $"main-navigation-{index}.png"));
         }
         var active = host.Controls.OfType<Form>().Single();
         FormClosingEventHandler cancel = (_, e) => e.Cancel = true;
@@ -76,6 +79,13 @@ internal static class NavigationSmokeTests
         main.Close();
         Check(reopened.IsDisposed, "Main closes child");
         steps.Add("Four-page sidebar, default product data, switching, canceled navigation, reload and disposal");
+    }
+
+    private static void Screenshot(Form form, string path)
+    {
+        using var bitmap = new Bitmap(form.Width, form.Height);
+        form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size));
+        bitmap.Save(path, ImageFormat.Png);
     }
 
     private sealed class EmptyImportBus : INhapKhoBUS
