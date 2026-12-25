@@ -16,7 +16,7 @@ public static class DangKyDichVu
         services.AddTransient<IXuatKhoDAO, XuatKhoDAO>();
         services.AddTransient<IXuatKhoBUS, XuatKhoBUS>();
         services.AddTransient<ThongKeDAO>();
-        services.AddTransient<ThongKeBUS>();
+        services.AddTransient<IThongKeBUS, ThongKeBUS>();
         return services;
     }
 }

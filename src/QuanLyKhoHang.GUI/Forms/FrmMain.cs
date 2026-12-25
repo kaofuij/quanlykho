@@ -32,13 +32,6 @@ public partial class FrmMain : Form
         factories[3] = thongKe;
     }
 
-    // Cho phép runner kiểm thử điều hướng độc lập với nguồn dữ liệu.
-    internal FrmMain(Func<Form>[] pages) : this()
-    {
-        if (pages.Length != 4) throw new ArgumentException("Cần bốn chức năng.", nameof(pages));
-        factories = pages;
-    }
-
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);

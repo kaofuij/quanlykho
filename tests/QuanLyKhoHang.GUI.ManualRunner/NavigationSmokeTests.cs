@@ -1,6 +1,7 @@
 using System.Drawing.Imaging;
 using QuanLyKhoHang.GUI.Forms;
 using QuanLyKhoHang.BUS;
+using QuanLyKhoHang.Entity;
 
 namespace QuanLyKhoHang.GUI.ManualRunner;
 
@@ -12,15 +13,21 @@ internal static class NavigationSmokeTests
         var dialogs = new RecordingDialogs();
         var names = new[] { "Sản phẩm", "Nhập kho", "Xuất kho", "Thống kê" };
         var buttons = new[] { "btnSanPham", "btnNhapKho", "btnXuatKho", "btnThongKe" };
-        var pages = new List<Form>();
         Form Create(int index)
         {
-            Form page = index == 0 ? new FrmSanPham(new SanPhamBUS(dao), dialogs) : new Form { Text = names[index] };
+            var productBus = new SanPhamBUS(dao);
+            Form page = index switch
+            {
+                0 => new FrmSanPham(productBus, dialogs),
+                1 => new FrmNhapKho(new EmptyImportBus(), productBus),
+                2 => new FrmXuatKho(new EmptyExportBus(), productBus),
+                _ => new FrmThongKe(new SampleReportBus())
+            };
             page.Name = "Page" + index;
-            pages.Add(page);
             return page;
         }
-        using var main = new FrmMain([() => Create(0), () => Create(1), () => Create(2), () => Create(3)]);
+        using var main = new FrmMain(() => (FrmSanPham)Create(0), () => (FrmNhapKho)Create(1),
+            () => (FrmXuatKho)Create(2), () => (FrmThongKe)Create(3));
         main.Show();
         var host = (Panel)main.Controls.Find("contentHost", true).Single();
         var first = (FrmSanPham)host.Controls.OfType<Form>().Single();
@@ -45,6 +52,16 @@ internal static class NavigationSmokeTests
             Check(previous.IsDisposed, "Previous page disposed");
             var current = host.Controls.OfType<Form>().Single();
             Check(current.Name == "Page" + index && current.Visible && !current.TopLevel, "Navigate " + names[index]);
+            if (index < 3)
+                Check(((ComboBox)current.Controls.Find("cboSanPham", true).Single()).Items.Count == 2,
+                    "Active product choices loaded in " + names[index]);
+            else
+            {
+                Check(((DataGridView)current.Controls.Find("dgvThongKeNhap", true).Single()).Rows.Count == 1,
+                    "Import report loaded");
+                Check(((DataGridView)current.Controls.Find("dgvThongKeXuat", true).Single()).Rows.Count == 1,
+                    "Export report loaded");
+            }
         }
         var active = host.Controls.OfType<Form>().Single();
         FormClosingEventHandler cancel = (_, e) => e.Cancel = true;
@@ -59,6 +76,40 @@ internal static class NavigationSmokeTests
         main.Close();
         Check(reopened.IsDisposed, "Main closes child");
         steps.Add("Four-page sidebar, default product data, switching, canceled navigation, reload and disposal");
+    }
+
+    private sealed class EmptyImportBus : INhapKhoBUS
+    {
+        public Task<List<NhapKho>> GetAllAsync() => Task.FromResult(new List<NhapKho>());
+        public Task<List<NhapKho>> LocTheoNgayAsync(DateTime from, DateTime to) => GetAllAsync();
+        public Task<NhapKho?> GetByIdAsync(int id) => Task.FromResult<NhapKho?>(null);
+        public Task<List<ChiTietNhap>> GetChiTietNhapAsync(int id) => Task.FromResult(new List<ChiTietNhap>());
+        public Task<int> TaoPhieuNhapAsync(NhapKho value) => throw new NotSupportedException();
+        public void KiemTraDong(ChiTietNhap value) { }
+        public decimal TinhTongTien(NhapKho value) => value.ChiTietNhaps.Sum(x => x.SoLuong * x.DonGia);
+    }
+
+    private sealed class EmptyExportBus : IXuatKhoBUS
+    {
+        public List<XuatKho> GetAll() => [];
+        public List<XuatKho> GetByDateRange(DateTime from, DateTime to) => [];
+        public XuatKho? GetById(int id) => null;
+        public List<ChiTietXuat> GetChiTietXuat(int id) => [];
+        public List<SanPham> GetDanhSachSanPham() => [];
+        public SanPham? GetSanPhamById(int id) => null;
+        public bool KiemTraTonKho(int id, int quantity) => false;
+        public decimal TinhTongTien(XuatKho? value) => 0;
+        public int TaoPhieuXuat(XuatKho value) => throw new NotSupportedException();
+    }
+
+    private sealed class SampleReportBus : IThongKeBUS
+    {
+        public Task<BaoCao> LayThongKeTongQuanAsync() => Task.FromResult(new BaoCao
+        { TongSanPham = 3, TongTonKho = 102, TongPhieuNhap = 1, TongPhieuXuat = 1 });
+        public Task<List<BaoCao>> LayThongKeNhapAsync(DateTime from, DateTime to) => Task.FromResult(new List<BaoCao>
+        { new() { MaPhieu = "1", Ngay = DateTime.Today, TongSoLuong = 100, TongTien = 1000, LoaiPhieu = "Nhập" } });
+        public Task<List<BaoCao>> LayThongKeXuatAsync(DateTime from, DateTime to) => Task.FromResult(new List<BaoCao>
+        { new() { MaPhieu = "2", Ngay = DateTime.Today, TongSoLuong = 30, TongTien = 600, LoaiPhieu = "Xuất" } });
     }
 
     private static void Check(bool condition, string name)

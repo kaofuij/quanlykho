@@ -7,14 +7,14 @@ namespace QuanLyKhoHang.GUI.Forms;
 // TV4 triển khai giao diện và sự kiện tại đây. Form chỉ gọi BUS.
 public partial class FrmThongKe : Form
 {
-    private readonly ThongKeBUS bus;
+    private readonly IThongKeBUS bus;
     private bool isLoading;
 
     public FrmThongKe() : this(new ThongKeBUS())
     {
     }
 
-    public FrmThongKe(ThongKeBUS bus)
+    public FrmThongKe(IThongKeBUS bus)
     {
         ArgumentNullException.ThrowIfNull(bus);
         this.bus = bus;
