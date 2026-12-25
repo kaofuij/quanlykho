@@ -17,6 +17,7 @@ public sealed class SanPhamBUS : ISanPhamBUS
     }
 
     public List<SanPham> GetAll() => dao.GetAll();
+    public Task<List<SanPham>> LayDangKinhDoanhAsync() => dao.GetActiveAsync();
 
     public SanPham? GetById(int maSP)
     {

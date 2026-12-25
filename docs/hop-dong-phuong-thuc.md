@@ -1,11 +1,11 @@
 # Hợp đồng phương thức cần triển khai
 
 Các chữ ký dưới đây là đề xuất cụ thể hóa tài liệu gốc để các thành viên
-phối hợp. **API sản phẩm đã được triển khai**; API nhập/xuất/thống kê vẫn là hợp
+phối hợp. **API sản phẩm và nhập kho đã được triển khai**; API xuất/thống kê vẫn là hợp
 đồng cho các thành viên phụ trách. Khi thay đổi chữ ký phải cập nhật tài liệu này.
 
-Quy ước chung: API public của BUS/DAO là instance method; giai đoạn đầu dùng
-đồng bộ. Mã tạo mới trả về khóa sau khi lưu thành công; truy vấn một mã không
+API public của BUS/DAO là instance method. Nhập kho dùng Task cho thao tác với MySQL.
+Mã tạo mới trả về khóa sau khi lưu thành công; truy vấn một mã không
 tồn tại trả `null`, truy vấn danh sách trả list rỗng. Thao tác sửa/xóa mã không
 tồn tại báo lỗi, không im lặng thành công. DAO materialize dữ liệu trước khi
 dispose context; không trả `IQueryable` cho GUI/BUS.
@@ -14,6 +14,7 @@ dispose context; không trả `IQueryable` cho GUI/BUS.
 
 ```csharp
 // SanPhamDAO
+Task<List<SanPham>> GetActiveAsync();
 List<SanPham> GetAll();
 SanPham? GetById(int maSP);
 int Insert(SanPham sp);
@@ -24,6 +25,7 @@ List<SanPham> Search(string keyword, string? danhMuc, bool? trangThai);
 List<SanPham> Filter(string? danhMuc, bool? trangThai);
 
 // SanPhamBUS
+Task<List<SanPham>> LayDangKinhDoanhAsync();
 List<SanPham> GetAll();
 SanPham? GetById(int maSP);
 int ThemSanPham(SanPham sp);
@@ -48,21 +50,27 @@ TV2/TV3 lấy sản phẩm đang kinh doanh và đọc tồn hiện tại, khôn
 
 ```csharp
 // NhapKhoDAO
-List<NhapKho> GetAll();
-NhapKho? GetById(int maNhap);
-List<ChiTietNhap> GetDetails(int maNhap);
-int InsertReceipt(NhapKho nhap);
+Task<List<NhapKho>> GetAllAsync();
+Task<List<NhapKho>> GetByDateAsync(DateTime tuNgay, DateTime truocNgay);
+Task<NhapKho?> GetByIdAsync(int maNhap);
+Task<List<ChiTietNhap>> GetDetailsAsync(int maNhap);
+Task<int> InsertReceiptAsync(NhapKho nhap);
 
 // NhapKhoBUS
-List<NhapKho> GetAll();
-NhapKho? GetById(int maNhap);
-int TaoPhieuNhap(NhapKho nhap);
+Task<List<NhapKho>> GetAllAsync();
+Task<List<NhapKho>> LocTheoNgayAsync(DateTime tuNgay, DateTime denNgay);
+Task<NhapKho?> GetByIdAsync(int maNhap);
+Task<int> TaoPhieuNhapAsync(NhapKho nhap);
+void KiemTraDong(ChiTietNhap dong);
 decimal TinhTongTien(NhapKho nhap);
-List<ChiTietNhap> GetChiTietNhap(int maNhap);
+Task<List<ChiTietNhap>> GetChiTietNhapAsync(int maNhap);
 ```
 
 Phiếu đầu vào chứa `ChiTietNhaps`; DAO lưu phiếu/chi tiết/tăng tồn nguyên tử.
 `TinhTongTien` chỉ tính từ các dòng đang có, không ghi database.
+Danh sách và bộ lọc trả về thông tin đầu phiếu. Dùng `GetByIdAsync` để lấy cả
+chi tiết và sản phẩm. `LocTheoNgayAsync` lấy trọn cả ngày cuối, DAO nhận mốc
+loại trừ là 0 giờ ngày kế tiếp. Xem [hướng dẫn nhập kho](huong-dan-nhap-kho.md).
 
 ## 3. Xuất kho — TV3
 

@@ -134,6 +134,7 @@ public sealed class SanPhamBusTests
         public SanPham? LastProduct { get; private set; }
         public (string, string?, bool?) LastSearch { get; private set; }
         public List<SanPham> GetAll() { Calls++; return []; }
+        public Task<List<SanPham>> GetActiveAsync() => Task.FromResult(Filter(null, true));
         public SanPham? GetById(int id) { Calls++; return null; }
         public int Insert(SanPham sp) { Calls++; LastProduct = sp; return 42; }
         public void Update(SanPham sp) { Calls++; LastProduct = sp; }

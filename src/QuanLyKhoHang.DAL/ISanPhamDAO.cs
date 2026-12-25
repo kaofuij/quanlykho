@@ -5,6 +5,7 @@ namespace QuanLyKhoHang.DAL;
 public interface ISanPhamDAO
 {
     List<SanPham> GetAll();
+    Task<List<SanPham>> GetActiveAsync();
     SanPham? GetById(int maSP);
     int Insert(SanPham sp);
     void Update(SanPham sp);
