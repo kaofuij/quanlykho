@@ -603,7 +603,7 @@ partial class FrmNhapKho
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Quản lý nhập kho";
         FormClosing += FrmNhapKho_FormClosing;
-        Shown += FrmNhapKho_Shown;
+        Load += FrmNhapKho_Shown;
         tabs.ResumeLayout(false);
         tabLapPhieu.ResumeLayout(false);
         tabLapPhieu.PerformLayout();

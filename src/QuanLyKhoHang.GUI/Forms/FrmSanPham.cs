@@ -23,7 +23,7 @@ public partial class FrmSanPham : Form
         this.dialogs = dialogs ?? new ProductDialogs();
         InitializeComponent();
         ClearEditor();
-        Shown += async (_, _) =>
+        Load += async (_, _) =>
         {
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && !DesignMode)
                 await RunOperationAsync(() => RefreshDataAsync(resetFilters: true));
@@ -48,6 +48,13 @@ public partial class FrmSanPham : Form
             e.Cancel = true;
             this.dialogs.ShowError(this, "Đang xử lý dữ liệu. Vui lòng chờ thao tác hoàn tất trước khi đóng.");
         };
+    }
+
+    internal void PrepareForNavigationHost()
+    {
+        header.Visible = false;
+        root.RowStyles[0].Height = 0;
+        MinimumSize = new Size(780, 540);
     }
 
     private async Task RefreshDataAsync(int? selectId = null, bool resetFilters = false)

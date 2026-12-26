@@ -30,6 +30,16 @@ public partial class FrmXuatKho : Form
         ConfigureDataGridViews();
     }
 
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (_dangLuuPhieu || _dangTaiLichSu)
+            e.Cancel = true;
+        else if (_chiTietTam.Count > 0)
+            e.Cancel = MessageBox.Show(this, "Bỏ phiếu xuất đang lập?", Text,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes;
+        base.OnFormClosing(e);
+    }
+
     private void FrmXuatKho_Load(object? sender, EventArgs e)
     {
         dtpTuNgay.Value = DateTime.Today.AddDays(-30);

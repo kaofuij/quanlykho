@@ -33,7 +33,7 @@ Trong Solution Explorer, mở QuanLyKhoHang.GUI → Forms → FrmNhapKho.cs. Dù
 
 | Thao tác | Điểm đặt breakpoint bằng F9 | Điều cần giải thích |
 |---|---|---|
-| Mở Nhập kho | FrmMain.btnNhapKho_Click, FrmNhapKho_Shown | Program đăng ký dịch vụ qua AddQuanLyKho. DI truyền INhapKhoBUS và ISanPhamBUS. Constructor không tham số dành cho Designer. |
+| Mở Nhập kho | FrmMain.OpenPage, FrmNhapKho_Shown (Load) | Program đăng ký dịch vụ qua AddQuanLyKho. DI truyền INhapKhoBUS và ISanPhamBUS. Constructor không tham số dành cho Designer. |
 | Chọn sản phẩm | TaiSanPhamAsync, cboSanPham_SelectedIndexChanged | DisplayMember hiển thị HienThi. SelectedItem giữ mã, giá và tồn. Giá nhập tham khảo được điền vào nudDonGia. |
 | Thêm hoặc xóa | btnThemSP_Click, btnXoaSP_Click, nhap_ListChanged | BindingList cập nhật bảng nháp và tổng tiền. Chưa có lệnh ghi MySQL. |
 | Lưu | btnLuuPhieu_Click → ThucHienAsync → LuuAsync → NhapKhoBUS.TaoPhieuNhapAsync → NhapKhoDAO.InsertReceiptAsync | Khóa tab trong lúc chờ để không bấm lưu lặp. BUS kiểm tra toàn phiếu. DAO ghi trong transaction. Chỉ xóa nháp khi đã nhận mã. |

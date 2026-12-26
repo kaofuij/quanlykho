@@ -7,7 +7,7 @@ namespace QuanLyKhoHang.BUS;
 /// Tầng nghiệp vụ cho module Thống kê &amp; Báo cáo.
 /// Kiểm tra điều kiện đầu vào và điều phối dữ liệu từ ThongKeDAO lên FrmThongKe.
 /// </summary>
-public class ThongKeBUS
+public class ThongKeBUS : IThongKeBUS
 {
     private readonly ThongKeDAO dao;
 

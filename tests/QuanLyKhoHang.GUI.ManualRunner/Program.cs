@@ -32,6 +32,7 @@ internal static class Program
             try
             {
                 await ProductSmokeTests.Run(form, dao, dialogs, directory, steps);
+                await NavigationSmokeTests.Run(directory, steps);
                 File.WriteAllText(Path.Combine(directory, "smoke-result.json"),
                     JsonSerializer.Serialize(new { status = "passed", steps }, new JsonSerializerOptions { WriteIndented = true }));
                 exitCode = 0;

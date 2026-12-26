@@ -2,7 +2,7 @@ name: San pham Windows
 
 on:
   push:
-    branches: [feature/san-pham, main]
+    branches: [feature/san-pham, feature/menu-dieu-huong, main]
     paths:
       - 'src/**'
       - 'tests/**'
@@ -30,7 +30,7 @@ jobs:
       - name: Exercise native Windows form
         run: dotnet run --project tests/QuanLyKhoHang.GUI.ManualRunner --configuration Release --no-build -- --smoke-test --output-directory artifacts/ui-preview
       - name: Publish Windows application
-        run: dotnet publish tests/QuanLyKhoHang.GUI.ManualRunner --configuration Release --runtime win-x64 --self-contained true --output artifacts/san-pham-win-x64
+        run: dotnet publish src/QuanLyKhoHang.GUI --configuration Release --runtime win-x64 --self-contained true --output artifacts/quan-ly-kho-win-x64
       - name: Save Windows test report and screenshots
         if: always()
         uses: actions/upload-artifact@v7.0.2
@@ -41,5 +41,5 @@ jobs:
       - name: Save Windows application
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: san-pham-win-x64
-          path: artifacts/san-pham-win-x64
+          name: quan-ly-kho-win-x64
+          path: artifacts/quan-ly-kho-win-x64
