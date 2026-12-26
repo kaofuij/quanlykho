@@ -11,7 +11,7 @@ internal static class ProductSmokeTests
         await Task.Yield();
         await Idle(form);
         var grid = Get<DataGridView>(form, "dgvSanPham");
-        Check(grid.Rows.Count == 3, "Initial rows");
+        Check(grid.Rows.Count == 3 && grid.Columns.Count == 8 && grid.Columns.Contains("colTrangThai"), "Initial rows and eight business columns");
         Check(Get<TextBox>(form, "txtMaSP").ReadOnly && Get<TextBox>(form, "txtTonKho").ReadOnly, "Read-only ID and stock");
         Screenshot(form, Path.Combine(directory, "san-pham-list.png"));
         var originalSize = form.Size;

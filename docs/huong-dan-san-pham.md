@@ -1,7 +1,7 @@
 # Chạy và sử dụng chức năng sản phẩm — thành viên 1
 
 Phần sản phẩm có đủ Entity/mapping, DAO, BUS và `FrmSanPham`. Chương trình chạy
-riêng giúp kiểm tra chức năng này trước khi TV4 tích hợp điều hướng ở `FrmMain`.
+riêng giúp kiểm tra chức năng này độc lập với menu điều hướng ở `FrmMain`.
 Chế độ chạy bình thường dùng MySQL thật; dữ liệu minh họa chỉ xuất hiện khi
 chạy tham số `--smoke-test` phục vụ kiểm thử tự động.
 
@@ -38,9 +38,8 @@ dotnet run --project tests/QuanLyKhoHang.GUI.ManualRunner --configuration Releas
 ```
 
 Trong Visual Studio, có thể chọn `QuanLyKhoHang.GUI.ManualRunner` làm Startup
-Project rồi F5. IDE phải nhận được biến môi trường kết nối. `GUI/Program.cs`
-vẫn mở `FrmMain` theo phần việc TV4, nên chọn GUI làm startup hiện chưa có menu
-sản phẩm. Không sửa `Program.cs` chỉ để thử Form của mình.
+Project rồi F5. IDE phải nhận được biến môi trường kết nối. Để chạy toàn bộ ứng dụng,
+chọn `QuanLyKhoHang.GUI` làm Startup Project và chọn Sản phẩm trong menu bên trái.
 
 ## 2. Thao tác trên Form
 
@@ -107,7 +106,7 @@ kiểm tra BUS/DAO với MySQL thật. Workflow **San pham Windows** thực hi�
 unit test, smoke test native Windows và tạo các artifact:
 
 - `san-pham-ui-preview`: ảnh Form và `smoke-result.json`.
-- `san-pham-win-x64`: ứng dụng kèm .NET runtime cho Windows x64.
+- `quan-ly-kho-win-x64`: ứng dụng tích hợp bốn chức năng kèm .NET runtime cho Windows x64.
 
 Mở tab Actions trên GitHub, chọn lần chạy thành công để tải artifact. Bản ứng dụng
 vẫn cần MySQL được dựng bằng migration và biến môi trường kết nối. Nó không tự
@@ -130,5 +129,4 @@ Ngày 20/12/2026: 55/55 test nền tảng/BUS/DAO đạt trên MySQL 8.4.13; bui
 ảnh ở kích thước thường/nhỏ và tạo ứng dụng Windows x64. Mã ứng dụng được kiểm
 tra tại commit `a885b10`; các cập nhật tài liệu sau đó không đổi mã chức năng.
 
-Việc dùng thử trên máy Windows cá nhân và tích hợp vào FrmMain chưa được thực
-hiện thay người dùng/TV4. Phần lập trình và kiểm thử độc lập của TV1 đã hoàn thành.
+Kết quả trên ghi nhận phiên bản ngày 20/12. Phiên bản điều hướng mới đã tích hợp FrmSanPham vào FrmMain.
