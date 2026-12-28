@@ -7,7 +7,7 @@ namespace QuanLyKhoHang.DAL;
 /// Truy cập dữ liệu thống kê và báo cáo qua EF Core.
 /// Mỗi thao tác tạo một AppDbContext riêng và giải phóng ngay sau khi truy vấn xong.
 /// </summary>
-public class ThongKeDAO
+public class ThongKeDAO : IThongKeDAO
 {
     private readonly Func<AppDbContext> createContext;
 
@@ -121,6 +121,16 @@ public class ThongKeDAO
                 LoaiPhieu = "Xuất"
             })
             .OrderByDescending(bc => bc.Ngay)
+            .ToListAsync();
+    }
+
+    public async Task<List<SanPham>> LayDanhSachTonKhoAsync()
+    {
+        await using var context = createContext();
+        return await context.SanPhams
+            .AsNoTracking()
+            .OrderBy(sp => sp.SoLuongTon)
+            .ThenBy(sp => sp.TenSanPham)
             .ToListAsync();
     }
 }

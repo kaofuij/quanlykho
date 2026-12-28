@@ -18,6 +18,7 @@ internal static class Program
         Application.Run(new FrmMain(
             () => ActivatorUtilities.CreateInstance<FrmSanPham>(provider),
             () => ActivatorUtilities.CreateInstance<FrmNhapKho>(provider),
-            () => ActivatorUtilities.CreateInstance<FrmXuatKho>(provider)));
+            () => ActivatorUtilities.CreateInstance<FrmXuatKho>(provider),
+            () => ActivatorUtilities.CreateInstance<FrmThongKe>(provider)));
     }
 }

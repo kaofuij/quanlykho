@@ -19,12 +19,14 @@ partial class FrmMain
     private Button btnSanPham = null!;
     private Button btnNhapKho = null!;
     private Button btnXuatKho = null!;
+    private Button btnThongKe = null!;
 
     private void InitializeComponent()
     {
         btnSanPham = new Button();
         btnNhapKho = new Button();
         btnXuatKho = new Button();
+        btnThongKe = new Button();
         SuspendLayout();
         btnSanPham.Location = new Point(24, 24);
         btnSanPham.Name = "btnSanPham";
@@ -44,9 +46,16 @@ partial class FrmMain
         btnXuatKho.TabIndex = 2;
         btnXuatKho.Text = "Xuất kho";
         btnXuatKho.Click += btnXuatKho_Click;
+        btnThongKe.Location = new Point(612, 24);
+        btnThongKe.Name = "btnThongKe";
+        btnThongKe.Size = new Size(180, 48);
+        btnThongKe.TabIndex = 3;
+        btnThongKe.Text = "Thống kê";
+        btnThongKe.Click += btnThongKe_Click;
         Controls.Add(btnSanPham);
         Controls.Add(btnNhapKho);
         Controls.Add(btnXuatKho);
+        Controls.Add(btnThongKe);
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1000, 650);
